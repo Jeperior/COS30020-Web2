@@ -1,18 +1,13 @@
 <?php
 
-// =========================================
-// MANAGE SMART FEATURE
-// Admin page to review, approve, reject, edit,
-// or add smart feature entries in smart_feature_table.
-// Consistent layout with other manage pages.
-// =========================================
+// Administer smart feature contributions.
 
 require_once "auth.php";
 requireLogin("admin");
 
 require_once "db.php";
 
-// CSRF token
+// CSRF token.
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
@@ -21,9 +16,7 @@ $csrfToken = $_SESSION["csrf_token"];
 $error   = "";
 $success = "";
 
-// -------------------------
-// Helper functions
-// -------------------------
+// Helper functions.
 
 function sfClean($value) {
     return htmlspecialchars((string)($value ?? ""), ENT_QUOTES, "UTF-8");
@@ -116,9 +109,7 @@ function deleteSmartFeatureFile($relPath) {
     }
 }
 
-// -------------------------
-// POST handling
-// -------------------------
+// POST handling.
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -131,7 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $action = $_POST["action"] ?? "";
         $id     = filter_var($_POST["id"] ?? "", FILTER_VALIDATE_INT);
 
-        // --- Approve / Reject / Delete ---
+        // Approve / Reject / Delete.
         if (in_array($action, ["approve", "reject", "delete"], true) && $id) {
 
             if ($action === "delete") {
@@ -176,7 +167,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $stmt->close();
             }
 
-        // --- Add / Edit ---
+        // Add / Edit.
         } elseif ($action === "add" || $action === "edit") {
 
             $itemName     = trim($_POST["item_name"] ?? "");
@@ -274,9 +265,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-// -------------------------
-// Flash messages
-// -------------------------
+// Flash messages.
 
 $flashMap = [
     "added"    => "Smart feature entry added successfully.",
@@ -287,9 +276,7 @@ $flashMap = [
 ];
 $success = $flashMap[$_GET["success"] ?? ""] ?? "";
 
-// -------------------------
-// Edit entry loading
-// -------------------------
+// Edit entry loading.
 
 $editEntry = null;
 if (isset($_GET["edit"])) {
@@ -303,9 +290,7 @@ if (isset($_GET["edit"])) {
     }
 }
 
-// -------------------------
-// Search & filter
-// -------------------------
+// Search & filter.
 
 $search = trim($_GET["search"] ?? "");
 
@@ -327,9 +312,7 @@ if ($search !== "") {
     $entries = $conn->query("SELECT * FROM smart_feature_table ORDER BY id DESC");
 }
 
-// -------------------------
-// Statistics
-// -------------------------
+// Statistics.
 
 $statsRes = $conn->query(
     "SELECT
@@ -344,23 +327,15 @@ $stats = $statsRes->fetch_assoc();
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="style/style.css?v=8">
-
     <title>Manage Smart Feature | Kuching Bites</title>
-
 </head>
-
 <body>
 
-    <!-- =========================
-         NAVIGATION BAR
-         ========================= -->
+    <!-- Navigation Bar -->
 
     <header class="navbar admin-navbar">
 
@@ -375,20 +350,17 @@ $stats = $statsRes->fetch_assoc();
 
     </header>
 
-    <!-- =========================
-         MAIN CONTENT
-         ========================= -->
+    <!-- Main Content -->
 
     <main class="manage-community-page">
 
-        <!-- PAGE HEADER -->
+        <!-- Page Header -->
         <section class="community-page-header">
             <div>
                 <span class="section-label">ADMINISTRATION PANEL</span>
                 <h1>Manage Smart Feature</h1>
                 <p>View, approve, reject, edit, or add smart feature entries.</p>
             </div>
-
             <?php if (!$editEntry): ?>
                 <button
                     type="button"
@@ -401,22 +373,19 @@ $stats = $statsRes->fetch_assoc();
             <?php endif; ?>
         </section>
 
-        <!-- ALERTS -->
+        <!-- Alerts -->
         <?php if ($success !== ""): ?>
             <div class="community-message success">
                 <?= sfClean($success) ?>
             </div>
         <?php endif; ?>
-
         <?php if ($error !== ""): ?>
             <div class="community-message error">
                 <?= sfClean($error) ?>
             </div>
         <?php endif; ?>
 
-        <!-- =========================
-             ADD / EDIT ENTRY FORM
-             ========================= -->
+        <!-- Add / Edit Entry Form -->
 
         <section
             class="community-form-card"
@@ -439,11 +408,9 @@ $stats = $statsRes->fetch_assoc();
             >
                 <input type="hidden" name="csrf_token" value="<?= sfClean($csrfToken) ?>">
                 <input type="hidden" name="action" value="<?= $editEntry ? 'edit' : 'add' ?>">
-
                 <?php if ($editEntry): ?>
                     <input type="hidden" name="id" value="<?= (int)$editEntry["id"] ?>">
                 <?php endif; ?>
-
                 <div class="community-form-grid">
                     <div class="community-form-group">
                         <label for="item_name">Item Name</label>
@@ -457,7 +424,6 @@ $stats = $statsRes->fetch_assoc();
                             value="<?= sfClean($editEntry["item_name"] ?? "") ?>"
                         >
                     </div>
-
                     <div class="community-form-group">
                         <label for="item_category">Item Category</label>
                         <select id="item_category" name="item_category" required>
@@ -472,7 +438,6 @@ $stats = $statsRes->fetch_assoc();
                             <?php endforeach; ?>
                         </select>
                     </div>
-
                     <div class="community-form-group">
                         <label for="item_image">Item Image (JPG / PNG)</label>
                         <input
@@ -483,7 +448,6 @@ $stats = $statsRes->fetch_assoc();
                         >
                         <small>Optional. Maximum file size: 5MB.</small>
                     </div>
-
                     <div class="community-form-group">
                         <label for="description_file">Description File (PDF)</label>
                         <input
@@ -496,7 +460,6 @@ $stats = $statsRes->fetch_assoc();
                         <small><?= $editEntry ? "Leave empty to keep current PDF. " : "" ?>Maximum file size: 7MB.</small>
                     </div>
                 </div>
-
                 <?php if ($editEntry && !empty($editEntry["item_image"])): ?>
                     <div class="community-current-image">
                         <label>Current Image</label>
@@ -506,7 +469,6 @@ $stats = $statsRes->fetch_assoc();
                         >
                     </div>
                 <?php endif; ?>
-
                 <div class="community-form-actions">
                     <button
                         type="button"
@@ -515,7 +477,6 @@ $stats = $statsRes->fetch_assoc();
                     >
                         Cancel
                     </button>
-
                     <button type="submit" class="community-submit-btn">
                         <?= $editEntry ? "Update Entry" : "Save Entry" ?>
                     </button>
@@ -523,35 +484,28 @@ $stats = $statsRes->fetch_assoc();
             </form>
         </section>
 
-        <!-- =========================
-             STATISTICS
-             ========================= -->
+        <!-- Statistics -->
 
         <section class="community-statistics">
             <div class="community-stat-card">
                 <h3>Total Submissions</h3>
                 <p><?= (int)($stats["total"] ?? 0) ?></p>
             </div>
-
             <div class="community-stat-card">
                 <h3>Pending</h3>
                 <p><?= (int)($stats["pending"] ?? 0) ?></p>
             </div>
-
             <div class="community-stat-card">
                 <h3>Approved</h3>
                 <p><?= (int)($stats["approved"] ?? 0) ?></p>
             </div>
-
             <div class="community-stat-card">
                 <h3>Rejected</h3>
                 <p><?= (int)($stats["rejected"] ?? 0) ?></p>
             </div>
         </section>
 
-        <!-- =========================
-             ENTRIES TABLE CARD
-             ========================= -->
+        <!-- Entries Table Card -->
 
         <section class="community-table-card">
             <div class="community-table-header">
@@ -567,11 +521,9 @@ $stats = $statsRes->fetch_assoc();
                         placeholder="Search by name, category or status..."
                         value="<?= sfClean($search) ?>"
                     >
-
                     <button type="submit">
                         Search
                     </button>
-
                     <?php if ($search !== ""): ?>
                         <a href="manage_smart_feature.php">
                             Clear
@@ -579,7 +531,6 @@ $stats = $statsRes->fetch_assoc();
                     <?php endif; ?>
                 </form>
             </div>
-
             <div class="community-table-wrapper">
                 <table class="community-table smart-feature-admin-table">
                     <thead>
@@ -599,11 +550,8 @@ $stats = $statsRes->fetch_assoc();
                             <?php while ($row = $entries->fetch_assoc()): ?>
                                 <tr>
                                     <td><?= (int)$row["id"] ?></td>
-
                                     <td><strong><?= sfClean($row["item_name"]) ?></strong></td>
-
                                     <td><?= sfClean($row["item_category"]) ?></td>
-
                                     <td>
                                         <?php if (!empty($row["item_image"]) && file_exists(__DIR__ . "/" . $row["item_image"])): ?>
                                             <button
@@ -618,7 +566,6 @@ $stats = $statsRes->fetch_assoc();
                                             <span class="community-no-image">No image</span>
                                         <?php endif; ?>
                                     </td>
-
                                     <td>
                                         <?php if (!empty($row["description_file"]) && file_exists(__DIR__ . "/" . $row["description_file"])): ?>
                                             <a
@@ -633,13 +580,11 @@ $stats = $statsRes->fetch_assoc();
                                             <span class="community-no-image">No file</span>
                                         <?php endif; ?>
                                     </td>
-
                                     <td>
                                         <span class="community-status status-<?= sfClean($row["status"]) ?>">
                                             <?= ucfirst(sfClean($row["status"])) ?>
                                         </span>
                                     </td>
-
                                     <td>
                                         <div class="community-action-buttons">
                                             <a
@@ -653,7 +598,6 @@ $stats = $statsRes->fetch_assoc();
                                                 <input type="hidden" name="csrf_token" value="<?= sfClean($csrfToken) ?>">
                                                 <input type="hidden" name="action" value="approve">
                                                 <input type="hidden" name="id" value="<?= (int)$row["id"] ?>">
-
                                                 <button
                                                     type="submit"
                                                     class="community-approve-btn"
@@ -667,7 +611,6 @@ $stats = $statsRes->fetch_assoc();
                                                 <input type="hidden" name="csrf_token" value="<?= sfClean($csrfToken) ?>">
                                                 <input type="hidden" name="action" value="reject">
                                                 <input type="hidden" name="id" value="<?= (int)$row["id"] ?>">
-
                                                 <button
                                                     type="submit"
                                                     class="community-reject-btn"
@@ -684,7 +627,6 @@ $stats = $statsRes->fetch_assoc();
                                                 <input type="hidden" name="csrf_token" value="<?= sfClean($csrfToken) ?>">
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="id" value="<?= (int)$row["id"] ?>">
-
                                                 <button type="submit" class="community-delete-btn">
                                                     Delete
                                                 </button>
@@ -705,7 +647,7 @@ $stats = $statsRes->fetch_assoc();
             </div>
         </section>
 
-        <!-- BACK BUTTON -->
+        <!-- Back Button -->
         <div class="account-back">
             <a href="main_menu_admin.php" class="btn btn-secondary">
                 &larr; Back to Admin Dashboard
@@ -714,7 +656,7 @@ $stats = $statsRes->fetch_assoc();
 
     </main>
 
-    <!-- IMAGE POPUP MODAL -->
+    <!-- Image Popup Modal -->
     <div id="imagePopup" class="image-popup" onclick="closeImagePopup(event)">
         <div class="image-popup-content">
             <button type="button" class="image-popup-close" onclick="closeImagePopup(event)">
@@ -724,7 +666,7 @@ $stats = $statsRes->fetch_assoc();
         </div>
     </div>
 
-    <!-- JAVASCRIPT -->
+    <!-- Javascript -->
     <script>
     function toggleEntryForm() {
         const form = document.getElementById("entryForm");

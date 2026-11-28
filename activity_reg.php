@@ -1,8 +1,6 @@
 <?php
 
-// =========================
-// AUTHENTICATION
-// =========================
+// Authentication.
 
 // Only logged-in regular users can register for activities.
 require_once "auth.php";
@@ -12,9 +10,7 @@ requireLogin("user");
 require_once "db.php";
 
 
-// =========================
-// INITIALISE FORM VALUES
-// =========================
+// Initialise form values.
 
 $errors = [];
 
@@ -27,9 +23,7 @@ $activity_datetime = "";
 $activity_title = "";
 
 
-// =========================
-// GET SELECTED ACTIVITY ID
-// =========================
+// Read the selected activity ID.
 
 // Retrieve the activity ID from GET or POST.
 $activity_id = $_POST["activity_id"] ?? $_GET["activity"] ?? "";
@@ -46,9 +40,7 @@ if (
 $activity_id = (int) $activity_id;
 
 
-// =========================
-// FETCH SELECTED ACTIVITY
-// =========================
+// Fetch the selected activity.
 
 // Retrieve the selected activity from the database.
 $sql = "SELECT *
@@ -78,9 +70,7 @@ if (!$selected_activity) {
 }
 
 
-// =========================
-// PREPARE ACTIVITY DETAILS
-// =========================
+// Prepare activity details.
 
 // Escape database values before displaying them.
 $activityType = htmlspecialchars($selected_activity["activity_type"]);
@@ -114,9 +104,7 @@ $activity_datetime =
 $activity_title = $selected_activity["activity_name"];
 
 
-// =========================
-// PROCESS REGISTRATION FORM
-// =========================
+// Process the registration form.
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -135,25 +123,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="style/style.css?v=1">
-
     <title>
         Activity Registration | Kuching Bites
     </title>
-
 </head>
-
 <body>
 
-    <!-- =========================
-         NAVIGATION BAR
-         ========================= -->
+    <!-- Navigation Bar -->
 
     <header class="navbar">
 
@@ -166,19 +146,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <a href="index.php">
                 Home
             </a>
-
             <a href="main_menu.php">
                 Explore
             </a>
-
             <a href="profile.php">
                 Profile
             </a>
-
             <span class="nav-user">
                 Logged in
             </span>
-
             <a href="logout.php">
                 Logout
             </a>
@@ -188,9 +164,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </header>
 
 
-    <!-- =========================
-         ACTIVITY REGISTRATION
-         ========================= -->
+    <!-- Activity Registration -->
 
     <main>
 
@@ -198,145 +172,96 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div class="registration-card">
 
-                <!-- PAGE HEADER -->
+                <!-- Page Header -->
 
                 <p class="section-label">
                     KUCHING BITES
                 </p>
-
                 <h2>
                     Register for an Activity
                 </h2>
-
                 <p class="registration-intro">
                     Register your details for the selected Kuching Bites activity.
                 </p>
 
 
-                <!-- =========================
-                     SELECTED ACTIVITY DETAILS
-                     ========================= -->
+                <!-- Selected Activity Details -->
 
                 <div class="activity-registration-details">
-
                     <p class="activity-type">
                         <?php echo $activityType; ?>
                     </p>
-
                     <h3>
                         <?php echo $activityName; ?>
                     </h3>
-
                     <p>
                         <?php echo $activityDescription; ?>
                     </p>
-
-
                     <div class="activity-registration-info">
-
                         <div>
-
                             <span>
                                 DATE
                             </span>
-
                             <strong>
                                 <?php echo htmlspecialchars($formattedDate); ?>
                             </strong>
-
                         </div>
-
-
                         <div>
-
                             <span>
                                 TIME
                             </span>
-
                             <strong>
                                 <?php echo htmlspecialchars($formattedTime); ?>
                             </strong>
-
                         </div>
-
-
                         <div>
-
                             <span>
                                 VENUE
                             </span>
-
                             <strong>
                                 <?php echo $activityVenue; ?>
                             </strong>
-
                         </div>
-
-
                         <div>
-
                             <span>
                                 PRICE
                             </span>
-
                             <strong>
                                 <?php echo htmlspecialchars($formattedPrice); ?>
                             </strong>
-
                         </div>
-
                     </div>
-
                 </div>
 
 
-                <!-- =========================
-                     ERROR MESSAGES
-                     ========================= -->
+                <!-- Error Messages -->
 
                 <?php if (!empty($errors)): ?>
-
                     <div class="profile-message error">
-
                         <strong>
                             Please correct the following problems:
                         </strong>
-
                         <ul>
-
                             <?php foreach ($errors as $error): ?>
-
                                 <li>
                                     <?php echo htmlspecialchars($error); ?>
                                 </li>
-
                             <?php endforeach; ?>
-
                         </ul>
-
                     </div>
-
                 <?php endif; ?>
 
 
-                <!-- =========================
-                     SUCCESS MESSAGE
-                     ========================= -->
+                <!-- Success Message -->
 
                 <?php if (isset($success_message)): ?>
-
                     <div class="profile-message success">
-
                         <?php echo htmlspecialchars($success_message); ?>
-
                     </div>
-
                 <?php endif; ?>
 
 
-                <!-- =========================
-                     REGISTRATION FORM
-                     ========================= -->
+                <!-- Registration Form -->
 
                 <form
                     action="activity_reg.php?activity=<?php echo urlencode((string) $activity_id); ?>"
@@ -351,16 +276,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         name="activity_id"
                         value="<?php echo htmlspecialchars((string) $activity_id); ?>"
                     >
-
-
-                    <!-- FIRST NAME -->
-
                     <div class="form-group">
-
                         <label for="first_name">
                             First Name
                         </label>
-
                         <input
                             type="text"
                             id="first_name"
@@ -368,18 +287,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             value="<?php echo htmlspecialchars($first_name); ?>"
                             required
                         >
-
                     </div>
-
-
-                    <!-- LAST NAME -->
-
                     <div class="form-group">
-
                         <label for="last_name">
                             Last Name
                         </label>
-
                         <input
                             type="text"
                             id="last_name"
@@ -387,18 +299,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             value="<?php echo htmlspecialchars($last_name); ?>"
                             required
                         >
-
                     </div>
-
-
-                    <!-- CONTACT NUMBER -->
-
                     <div class="form-group">
-
                         <label for="contact_number">
                             Contact Number
                         </label>
-
                         <input
                             type="text"
                             id="contact_number"
@@ -406,18 +311,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             value="<?php echo htmlspecialchars($contact_number); ?>"
                             required
                         >
-
                     </div>
-
-
-                    <!-- EMAIL -->
-
                     <div class="form-group">
-
                         <label for="email">
                             Email
                         </label>
-
                         <input
                             type="email"
                             id="email"
@@ -425,18 +323,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             value="<?php echo htmlspecialchars($email); ?>"
                             required
                         >
-
                     </div>
-
-
-                    <!-- ACTIVITY DATE AND TIME -->
-
                     <div class="form-group">
-
                         <label for="activity_datetime">
                             Activity Date and Time
                         </label>
-
                         <input
                             type="datetime-local"
                             id="activity_datetime"
@@ -444,18 +335,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             value="<?php echo htmlspecialchars($activity_datetime); ?>"
                             readonly
                         >
-
                     </div>
-
-
-                    <!-- ACTIVITY TITLE -->
-
                     <div class="form-group">
-
                         <label for="activity_title">
                             Activity Title
                         </label>
-
                         <input
                             type="text"
                             id="activity_title"
@@ -463,14 +347,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             value="<?php echo htmlspecialchars($activity_title); ?>"
                             readonly
                         >
-
                     </div>
-
-
-                    <!-- BUTTONS -->
-
                     <div class="registration-actions">
-
                         <button
                             type="button"
                             class="btn btn-secondary"
@@ -478,14 +356,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         >
                             Reset
                         </button>
-
                         <button
                             type="submit"
                             class="btn btn-primary"
                         >
                             Register Activity
                         </button>
-
                     </div>
 
                 </form>
@@ -497,9 +373,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </main>
 
 
-    <!-- =========================
-         FOOTER
-         ========================= -->
+    <!-- Footer -->
 
     <footer>
 
@@ -510,9 +384,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </footer>
 
 
-    <!-- =========================
-         RESET FORM SCRIPT
-         ========================= -->
+    <!-- Reset Form Script -->
 
     <script>
 
@@ -538,6 +410,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
     </script>
-
 </body>
 </html>

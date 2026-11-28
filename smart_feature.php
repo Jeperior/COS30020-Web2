@@ -1,21 +1,13 @@
 <?php
 
-// =========================
-// SMART FEATURE PAGE
-// Kuching Bites – Food Finder
-// Lets users search approved items from smart_feature_table
-// by name or category and returns the item with its image
-// and a downloadable PDF description.
-// =========================
+// Search approved items by name or category.
 
 require_once "auth.php";
 requireLogin("user");
 
 require_once "db.php";
 
-// -------------------------
-// Search state
-// -------------------------
+// Search state.
 
 $searchName     = trim($_GET["search_name"]    ?? "");
 $searchCategory = trim($_GET["search_category"] ?? "");
@@ -24,16 +16,11 @@ $searched = ($searchName !== "" || $searchCategory !== "");
 $results  = [];
 $noMatch  = false;
 
-// -------------------------
-// Run query only when the
-// user has submitted the form
-// -------------------------
+// Run the query only after the user submits the form.
 
 if ($searched) {
 
-    // Build a parameterised query that filters by
-    // name (partial match) and / or category (exact).
-    // Only "approved" entries may appear as results.
+    // Filter by partial name and exact category, showing approved items only.
 
     $params     = [];
     $types      = "";
@@ -87,23 +74,15 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="style/style.css?v=8">
-
     <title>Food Finder | Kuching Bites</title>
-
 </head>
-
 <body>
 
-    <!-- =========================
-         NAVIGATION BAR
-         ========================= -->
+    <!-- Navigation Bar -->
 
     <header class="navbar">
 
@@ -114,17 +93,12 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
             <a href="index.php">Home</a>
             <a href="main_menu.php">Explore</a>
             <a href="profile.php">Profile</a>
-
             <?php if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true): ?>
-
                 <span class="nav-user">Logged in</span>
                 <a href="logout.php">Logout</a>
-
             <?php else: ?>
-
                 <a href="login.php">Login</a>
                 <a href="registration.php">Register</a>
-
             <?php endif; ?>
 
         </nav>
@@ -133,16 +107,12 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
 
     <main>
 
-        <!-- =========================
-             HERO / INTRO SECTION
-             ========================= -->
+        <!-- Hero / Intro Section -->
 
         <section class="sf-intro">
 
             <p class="sf-label">KUCHING BITES</p>
-
             <h2>Food Finder</h2>
-
             <p class="sf-description">
                 Looking for a specific Sarawakian dish, drink or treat?
                 Search by name or browse by category to discover
@@ -152,9 +122,7 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
 
         </section>
 
-        <!-- =========================
-             SEARCH FORM
-             ========================= -->
+        <!-- Search Form -->
 
         <section class="sf-search-section">
 
@@ -163,14 +131,10 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
                 method="GET"
                 action=""
             >
-
-                <!-- Name field -->
                 <div class="sf-field">
-
                     <label for="search_name">
                         Item Name
                     </label>
-
                     <input
                         type="text"
                         id="search_name"
@@ -179,59 +143,41 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
                         maxlength="100"
                         value="<?php echo htmlspecialchars($searchName); ?>"
                     >
-
                 </div>
-
-                <!-- Category field -->
                 <div class="sf-field">
-
                     <label for="search_category">
                         Category
                     </label>
-
                     <select id="search_category" name="search_category">
-
                         <option value="">All Categories</option>
-
                         <?php foreach ($categories as $cat): ?>
-
                             <option
                                 value="<?php echo htmlspecialchars($cat); ?>"
                                 <?php echo ($searchCategory === $cat) ? "selected" : ""; ?>
                             >
                                 <?php echo htmlspecialchars($cat); ?>
                             </option>
-
                         <?php endforeach; ?>
-
                     </select>
-
                 </div>
 
                 <!-- Actions -->
                 <div class="sf-search-actions">
-
                     <button type="submit" class="btn btn-primary">
                         Search
                     </button>
-
                     <?php if ($searched): ?>
-
                         <a href="smart_feature.php" class="btn btn-secondary">
                             Clear
                         </a>
-
                     <?php endif; ?>
-
                 </div>
 
             </form>
 
         </section>
 
-        <!-- =========================
-             RESULTS AREA
-             ========================= -->
+        <!-- Results Area -->
 
         <?php if ($searched): ?>
 
@@ -239,55 +185,44 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
 
                 <?php if ($noMatch): ?>
 
-                    <!-- ---- NO MATCH ---- -->
+                    <!-- No Match -->
 
                     <div class="sf-no-match">
-
                         <div class="sf-no-match-icon">
                             <img src="image/icon_no_match.svg" alt="No match">
                         </div>
-
                         <h3>No matching data available</h3>
-
                         <p>
                             We couldn't find any approved food items matching
                             your search. Try a different name or category, or
                             check back after more entries have been approved.
                         </p>
-
                         <a href="smart_feature.php" class="btn btn-secondary">
                             Start a New Search
                         </a>
-
                     </div>
-
                 <?php else: ?>
 
-                    <!-- ---- RESULTS HEADER ---- -->
+                    <!-- Results Header -->
 
                     <div class="sf-results-header">
-
                         <p class="sf-results-label">SEARCH RESULTS</p>
-
                         <h3>
                             <?php echo count($results); ?>
                             <?php echo count($results) === 1 ? "item" : "items"; ?>
                             found
                         </h3>
-
                     </div>
 
-                    <!-- ---- RESULTS GRID ---- -->
+                    <!-- Results Grid -->
 
                     <div class="sf-results-grid">
-
                         <?php foreach ($results as $item): ?>
 
                             <article class="sf-result-card">
 
                                 <!-- Item image -->
                                 <div class="sf-card-image">
-
                                     <?php if (
                                         !empty($item["item_image"]) &&
                                         file_exists(__DIR__ . "/" . $item["item_image"])
@@ -297,37 +232,30 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
                                             src="<?php echo htmlspecialchars($item["item_image"]); ?>"
                                             alt="<?php echo htmlspecialchars($item["item_name"]); ?>"
                                         >
-
                                     <?php else: ?>
 
                                         <!-- Placeholder when no image is stored -->
                                         <div class="sf-no-image">
                                             <img src="image/icon_placeholder.svg" alt="No image available">
                                         </div>
-
                                     <?php endif; ?>
 
                                     <!-- Category badge -->
                                     <span class="sf-category-badge">
                                         <?php echo htmlspecialchars(strtoupper($item["item_category"])); ?>
                                     </span>
-
                                 </div>
 
                                 <!-- Item details -->
                                 <div class="sf-card-body">
-
                                     <h3 class="sf-item-name">
                                         <?php echo htmlspecialchars($item["item_name"]); ?>
                                     </h3>
-
                                     <div class="sf-item-meta">
-
                                         <span class="sf-meta-label">Category</span>
                                         <span class="sf-meta-value">
                                             <?php echo htmlspecialchars($item["item_category"]); ?>
                                         </span>
-
                                     </div>
 
                                     <!-- PDF download -->
@@ -344,46 +272,35 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
                                         >
                                             Download Description (PDF)
                                         </a>
-
                                     <?php else: ?>
-
                                         <p class="sf-no-pdf">
                                             Description file unavailable.
                                         </p>
-
                                     <?php endif; ?>
-
                                 </div>
 
                             </article>
 
                         <?php endforeach; ?>
-
                     </div>
-
                 <?php endif; ?>
 
             </section>
 
         <?php else: ?>
 
-            <!-- =========================
-                 IDLE STATE — shown before
-                 any search is made
-                 ========================= -->
+            <!-- IDLE STATE — shown before any search is made -->
 
             <section class="sf-idle">
 
                 <div class="sf-idle-grid">
-
                     <div class="sf-idle-step">
                         <div class="sf-idle-icon">
                             <img src="image/icon_step_search.svg" alt="Enter name">
                         </div>
                         <h4>Enter a name</h4>
-                        <p>Type part of the dish name — partial matches are supported.</p>
+                        <p>Type part of the dish name partial matches are supported.</p>
                     </div>
-
                     <div class="sf-idle-step">
                         <div class="sf-idle-icon">
                             <img src="image/icon_step_filter.svg" alt="Filter by category">
@@ -391,7 +308,6 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
                         <h4>Filter by category</h4>
                         <p>Narrow results to Food, Beverage, Dessert or Other.</p>
                     </div>
-
                     <div class="sf-idle-step">
                         <div class="sf-idle-icon">
                             <img src="image/icon_step_download.svg" alt="Download description">
@@ -399,23 +315,19 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
                         <h4>Get the description</h4>
                         <p>Download the PDF description straight from the results.</p>
                     </div>
-
                 </div>
 
             </section>
 
         <?php endif; ?>
 
-        <!-- =========================
-             PAGE ACTIONS
-             ========================= -->
+        <!-- Page Actions -->
 
         <section class="sf-page-actions">
 
             <a href="main_menu.php" class="btn btn-secondary">
                 ← Back to Explore
             </a>
-
             <a href="smart_feature_add.php" class="btn btn-primary">
                 + Submit a Food Item
             </a>
@@ -424,9 +336,7 @@ $categories = ["Food", "Beverage", "Dessert", "Other"];
 
     </main>
 
-    <!-- =========================
-         FOOTER
-         ========================= -->
+    <!-- Footer -->
 
     <footer>
         <a href="about.php">About Kuching Bites</a>

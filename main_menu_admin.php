@@ -1,20 +1,16 @@
 <?php
-// Allow access only to logged-in administrators
+// Allow access only to logged-in administrators.
 require_once "auth.php";
 requireLogin("admin");
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="style/style.css?v=8">
-
     <title>Kuching Bites - Admin Dashboard</title>
 </head>
-
 <body>
 
     <!-- Admin Navigation Bar -->
@@ -27,11 +23,8 @@ requireLogin("admin");
         <nav>
 
             <a href="index.php">Home</a>
-
             <a href="main_menu_admin.php">Admin Dashboard</a>
-
             <span class="nav-user">Admin Logged In</span>
-
             <a href="logout.php">Logout</a>
 
         </nav>
@@ -44,9 +37,7 @@ requireLogin("admin");
         <section class="menu-header">
 
             <p class="menu-label">ADMINISTRATION PANEL</p>
-
             <h2>Welcome to the Admin Dashboard.</h2>
-
             <p>
                 Manage user accounts, review community contributions
                 and oversee activity registrations.
@@ -59,77 +50,60 @@ requireLogin("admin");
 
             <!-- Manage User Accounts -->
             <div class="menu-card admin-menu-card">
-
                 <div>
                     <div class="card-icon">
                         <img src="image/icon_community.svg" alt="Manage User Accounts">
                     </div>
-
                     <p class="card-number">01</p>
-
                     <h3>Manage User Accounts</h3>
-
                     <p>
                         View, add, update and delete registered user
                         accounts in Kuching Bites.
                     </p>
                 </div>
-
                 <div class="admin-links">
                     <a href="manage_accounts.php">Manage Accounts &rarr;</a>
                 </div>
-
             </div>
 
             <!-- Manage Contributions and Activities -->
             <div class="menu-card admin-menu-card">
-
                 <div>
                     <div class="card-icon">
                         <img src="image/icon_activities.svg" alt="Manage Activities">
                     </div>
-
                     <p class="card-number">02</p>
-
                     <h3>Manage Contributions &amp; Activities</h3>
-
                     <p>
                         Review community contributions and activity
-                        registrations. Approve, reject, edit or delete
-                        submitted records.
+                        registrations, and follow up on local catalogue
+                        order enquiries.
                     </p>
                 </div>
-
                 <div class="admin-links">
                     <a href="manage_community.php">Manage Community &rarr;</a>
                     <a href="manage_activities.php">Manage Activities &rarr;</a>
+                    <a href="manage_orders.php">View Order Enquiries &rarr;</a>
                 </div>
-
             </div>
 
             <!-- Manage Smart Feature — full-width bottom card -->
             <div class="menu-card admin-menu-card menu-card-wide">
-
                 <div>
                     <div class="card-icon">
                         <img src="image/icon_search.svg" alt="Manage Smart Feature">
                     </div>
-
                     <p class="card-number">03</p>
-
                     <h3>Manage Smart Feature</h3>
-
                     <p>
                         Review community-submitted food items waiting for approval.
                         Approve entries to make them visible in the Food Finder,
                         or reject and delete invalid submissions.
                     </p>
                 </div>
-
                 <div class="admin-links">
                     <a href="manage_smart_feature.php">Manage Food Finder &rarr;</a>
                 </div>
-
             </div>
 
         </section>
@@ -140,7 +114,6 @@ requireLogin("admin");
             <a href="index.php" class="btn btn-secondary">
                 ← Home
             </a>
-
             <a href="logout.php" class="btn btn-primary">
                 Logout
             </a>

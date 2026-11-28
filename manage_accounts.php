@@ -1,8 +1,6 @@
 <?php
 
-// =========================
-// AUTHENTICATION
-// =========================
+// Authentication.
 
 require_once "auth.php";
 requireLogin("admin");
@@ -10,9 +8,7 @@ requireLogin("admin");
 require_once "db.php";
 
 
-// =========================
-// INITIAL VARIABLES
-// =========================
+// Initialise page state.
 
 $search = trim($_GET["search"] ?? "");
 
@@ -36,9 +32,7 @@ $formData = [
 ];
 
 
-// =========================
-// PROCESS ADD USER FORM
-// =========================
+// Process the add user form.
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_user"])) {
 
@@ -221,9 +215,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_user"])) {
 }
 
 
-// =========================
-// PROCESS EDIT USER FORM
-// =========================
+// Process the edit user form.
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["edit_user"])) {
 
@@ -314,7 +306,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["edit_user"])) {
 
             try {
 
-                // Update the user's personal information.
+                // Update the user's personal information
                 // ON UPDATE CASCADE updates account_table.email
                 // automatically if the email address changes.
 
@@ -378,9 +370,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["edit_user"])) {
 }
 
 
-// =========================
-// PROCESS DELETE USER ACCOUNT
-// =========================
+// Process the delete user request.
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_user"])) {
 
@@ -421,7 +411,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_user"])) {
 
             try {
 
-                // Delete the user.
+                // Delete the user
                 // The linked account_table record is removed
                 // automatically through ON DELETE CASCADE.
 
@@ -463,9 +453,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_user"])) {
 }
 
 
-// =========================
-// LOAD USER FOR EDITING
-// =========================
+// Load the requested account for editing.
 
 if ($showEditForm && $editUser === null) {
 
@@ -516,9 +504,7 @@ if ($showEditForm && $editUser === null) {
 }
 
 
-// =========================
-// SUCCESS MESSAGES
-// =========================
+// Read request feedback.
 
 if (isset($_GET["added"]) && $_GET["added"] === "1") {
     $success = "New user account has been created successfully!";
@@ -533,9 +519,7 @@ if (isset($_GET["deleted"]) && $_GET["deleted"] === "1") {
 }
 
 
-// =========================
-// FETCH USER ACCOUNTS
-// =========================
+// Retrieve account records.
 
 $sql = "
     SELECT
@@ -598,9 +582,7 @@ while ($row = $result->fetch_assoc()) {
 $stmt->close();
 
 
-// =========================
-// FETCH USER STATISTICS
-// =========================
+// Calculate account totals.
 
 $totalUsers = 0;
 $maleUsers = 0;
@@ -633,21 +615,15 @@ if ($result) {
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="style/style.css?v=7">
-
     <title>Manage Accounts - Kuching Bites</title>
-
 </head>
-
 <body>
 
-    <!-- ADMIN NAVIGATION BAR -->
+    <!-- Admin Navigation Bar -->
 
     <header class="navbar admin-navbar">
 
@@ -656,11 +632,8 @@ if ($result) {
         <nav>
 
             <a href="index.php">Home</a>
-
             <a href="main_menu_admin.php">Admin Dashboard</a>
-
             <span class="nav-user">Admin Logged In</span>
-
             <a href="logout.php">Logout</a>
 
         </nav>
@@ -670,20 +643,15 @@ if ($result) {
 
     <main class="manage-accounts-page">
 
-        <!-- PAGE HEADER -->
+        <!-- Page Header -->
 
         <section class="manage-accounts-header">
 
             <div>
-
                 <p class="section-label">ADMINISTRATION PANEL</p>
-
                 <h2>Manage User Accounts</h2>
-
                 <p>View and manage registered Kuching Bites users.</p>
-
             </div>
-
             <a
                 href="manage_accounts.php?add=1"
                 class="btn btn-primary add-user-button"
@@ -694,59 +662,43 @@ if ($result) {
         </section>
 
 
-        <!-- SUCCESS / ERROR TOAST NOTIFICATIONS -->
+        <!-- Success / Error Toast Notifications -->
 
         <?php if ($success !== ""): ?>
-
             <div class="account-toast account-toast-success">
                 <span class="toast-icon">✓</span>
-
                 <span class="toast-message">
                     <?php echo htmlspecialchars($success); ?>
                 </span>
             </div>
-
         <?php endif; ?>
-
-
         <?php if ($error !== ""): ?>
-
             <div class="account-toast account-toast-error">
                 <span class="toast-icon">!</span>
-
                 <span class="toast-message">
                     <?php echo htmlspecialchars($error); ?>
                 </span>
             </div>
-
         <?php endif; ?>
 
 
-        <!-- =========================
-             ADD USER FORM
-             ========================= -->
+        <!-- Add User Form -->
 
         <?php if ($showAddForm): ?>
 
             <section class="add-user-card">
 
                 <div class="add-user-heading">
-
                     <h3>Add New User</h3>
-
                     <p>Enter the information below to create a new account.</p>
-
                 </div>
 
 
                 <form method="POST" action="manage_accounts.php?add=1">
 
                     <div class="add-user-form-grid">
-
                         <div class="form-group">
-
                             <label for="first_name">First Name</label>
-
                             <input
                                 type="text"
                                 id="first_name"
@@ -755,14 +707,9 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($formData["first_name"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="last_name">Last Name</label>
-
                             <input
                                 type="text"
                                 id="last_name"
@@ -771,14 +718,9 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($formData["last_name"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="dob">Date of Birth</label>
-
                             <input
                                 type="date"
                                 id="dob"
@@ -787,33 +729,20 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($formData["dob"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="gender">Gender</label>
-
                             <select id="gender" name="gender" required>
-
                                 <option value="Female" <?php echo $formData["gender"] === "Female" ? "selected" : ""; ?>>
                                     Female
                                 </option>
-
                                 <option value="Male" <?php echo $formData["gender"] === "Male" ? "selected" : ""; ?>>
                                     Male
                                 </option>
-
                             </select>
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="email">Email Address</label>
-
                             <input
                                 type="email"
                                 id="email"
@@ -822,14 +751,9 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($formData["email"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="hometown">Hometown</label>
-
                             <input
                                 type="text"
                                 id="hometown"
@@ -838,46 +762,30 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($formData["hometown"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="password">Password</label>
-
                             <input
                                 type="password"
                                 id="password"
                                 name="password"
                                 required
                             >
-
                             <small>
                                 Minimum 8 characters, including a number and symbol.
                             </small>
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="confirm_password">Confirm Password</label>
-
                             <input
                                 type="password"
                                 id="confirm_password"
                                 name="confirm_password"
                                 required
                             >
-
                         </div>
-
                     </div>
-
-
                     <div class="add-user-actions">
-
                         <button
                             type="submit"
                             name="add_user"
@@ -885,14 +793,12 @@ if ($result) {
                         >
                             Create Account
                         </button>
-
                         <a
                             href="manage_accounts.php"
                             class="btn btn-secondary"
                         >
                             Cancel
                         </a>
-
                     </div>
 
                 </form>
@@ -902,20 +808,15 @@ if ($result) {
         <?php endif; ?>
 
 
-        <!-- =========================
-             EDIT USER FORM
-             ========================= -->
+        <!-- Edit User Form -->
 
         <?php if ($showEditForm && $editUser !== null): ?>
 
             <section class="add-user-card">
 
                 <div class="add-user-heading">
-
                     <h3>Edit User Account</h3>
-
                     <p>Update the information for this Kuching Bites user.</p>
-
                 </div>
 
 
@@ -928,14 +829,9 @@ if ($result) {
                         name="original_email"
                         value="<?php echo htmlspecialchars($editUser["email"]); ?>"
                     >
-
-
                     <div class="add-user-form-grid">
-
                         <div class="form-group">
-
                             <label for="edit_first_name">First Name</label>
-
                             <input
                                 type="text"
                                 id="edit_first_name"
@@ -944,14 +840,9 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($editUser["first_name"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="edit_last_name">Last Name</label>
-
                             <input
                                 type="text"
                                 id="edit_last_name"
@@ -960,14 +851,9 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($editUser["last_name"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="edit_dob">Date of Birth</label>
-
                             <input
                                 type="date"
                                 id="edit_dob"
@@ -976,39 +862,26 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($editUser["dob"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="edit_gender">Gender</label>
-
                             <select id="edit_gender" name="gender" required>
-
                                 <option
                                     value="Female"
                                     <?php echo $editUser["gender"] === "Female" ? "selected" : ""; ?>
                                 >
                                     Female
                                 </option>
-
                                 <option
                                     value="Male"
                                     <?php echo $editUser["gender"] === "Male" ? "selected" : ""; ?>
                                 >
                                     Male
                                 </option>
-
                             </select>
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="edit_email">Email Address</label>
-
                             <input
                                 type="email"
                                 id="edit_email"
@@ -1017,14 +890,9 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($editUser["email"]); ?>"
                                 required
                             >
-
                         </div>
-
-
                         <div class="form-group">
-
                             <label for="edit_hometown">Hometown</label>
-
                             <input
                                 type="text"
                                 id="edit_hometown"
@@ -1033,14 +901,9 @@ if ($result) {
                                 value="<?php echo htmlspecialchars($editUser["hometown"]); ?>"
                                 required
                             >
-
                         </div>
-
                     </div>
-
-
                     <div class="add-user-actions">
-
                         <button
                             type="submit"
                             name="edit_user"
@@ -1048,14 +911,12 @@ if ($result) {
                         >
                             Save Changes
                         </button>
-
                         <a
                             href="manage_accounts.php"
                             class="btn btn-secondary"
                         >
                             Cancel
                         </a>
-
                     </div>
 
                 </form>
@@ -1065,51 +926,34 @@ if ($result) {
         <?php endif; ?>
 
 
-        <!-- STATISTICS CARDS -->
+        <!-- Statistics Cards -->
 
         <section class="account-statistics">
 
             <div class="account-stat-card">
-
                 <p>Total Users</p>
-
                 <h3><?php echo $totalUsers; ?></h3>
-
             </div>
-
-
             <div class="account-stat-card">
-
                 <p>Male Users</p>
-
                 <h3><?php echo $maleUsers; ?></h3>
-
             </div>
-
-
             <div class="account-stat-card">
-
                 <p>Female Users</p>
-
                 <h3><?php echo $femaleUsers; ?></h3>
-
             </div>
 
         </section>
 
 
-        <!-- USER ACCOUNTS TABLE -->
+        <!-- User Accounts Table -->
 
         <section class="account-table-card">
 
             <div class="account-table-header">
-
                 <div>
-
                     <h3>Registered Users</h3>
-
                     <p>A list of regular Kuching Bites accounts.</p>
-
                 </div>
 
 
@@ -1120,24 +964,19 @@ if ($result) {
                     action="manage_accounts.php"
                     class="account-search"
                 >
-
                     <input
                         type="text"
                         name="search"
                         placeholder="Search users..."
                         value="<?php echo htmlspecialchars($search); ?>"
                     >
-
                     <button type="submit" class="btn btn-primary">
                         Search
                     </button>
-
                     <?php if ($search !== ""): ?>
-
                         <a href="manage_accounts.php" class="btn btn-secondary">
                             Clear
                         </a>
-
                     <?php endif; ?>
 
                 </form>
@@ -1156,15 +995,10 @@ if ($result) {
                         <tr>
 
                             <th>First Name</th>
-
                             <th>Last Name</th>
-
                             <th>Email</th>
-
                             <th>Gender</th>
-
                             <th>Hometown</th>
-
                             <th>Actions</th>
 
                         </tr>
@@ -1175,7 +1009,6 @@ if ($result) {
                     <tbody>
 
                         <?php if (count($users) > 0): ?>
-
                             <?php foreach ($users as $user): ?>
 
                                 <tr>
@@ -1183,27 +1016,20 @@ if ($result) {
                                     <td>
                                         <?php echo htmlspecialchars($user["first_name"]); ?>
                                     </td>
-
                                     <td>
                                         <?php echo htmlspecialchars($user["last_name"]); ?>
                                     </td>
-
                                     <td>
                                         <?php echo htmlspecialchars($user["email"]); ?>
                                     </td>
-
                                     <td>
                                         <?php echo htmlspecialchars($user["gender"]); ?>
                                     </td>
-
                                     <td>
                                         <?php echo htmlspecialchars($user["hometown"]); ?>
                                     </td>
-
                                     <td>
-
                                         <div class="account-actions">
-
                                             <a
                                                 href="manage_accounts.php?edit=<?php echo urlencode($user["email"]); ?>"
                                                 class="account-edit-btn"
@@ -1217,13 +1043,11 @@ if ($result) {
                                                 class="account-delete-form"
                                                 onsubmit="return confirm('Are you sure you want to delete this user account? This action cannot be undone.');"
                                             >
-
                                                 <input
                                                     type="hidden"
                                                     name="delete_email"
                                                     value="<?php echo htmlspecialchars($user["email"]); ?>"
                                                 >
-
                                                 <button
                                                     type="submit"
                                                     name="delete_user"
@@ -1235,19 +1059,16 @@ if ($result) {
                                             </form>
 
                                         </div>
-
                                     </td>
 
                                 </tr>
 
                             <?php endforeach; ?>
-
                         <?php else: ?>
 
                             <tr>
 
                                 <td colspan="6" class="account-empty">
-
                                     <?php if ($search !== ""): ?>
 
                                         No users found matching your search.
@@ -1257,7 +1078,6 @@ if ($result) {
                                         No registered users found.
 
                                     <?php endif; ?>
-
                                 </td>
 
                             </tr>
@@ -1284,20 +1104,18 @@ if ($result) {
         </section>
 
 
-        <!-- BACK TO DASHBOARD -->
+        <!-- Back To Dashboard -->
 
         <div class="account-back">
-
             <a href="main_menu_admin.php" class="btn btn-secondary">
                 ← Back to Admin Dashboard
             </a>
-
         </div>
 
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- Footer -->
 
     <footer>
 
@@ -1308,5 +1126,4 @@ if ($result) {
     </footer>
 
 </body>
-
 </html>

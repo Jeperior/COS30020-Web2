@@ -1,10 +1,10 @@
 <?php
-// Start the session before checking the request
+// Start the session before checking the request.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Convert PHP size values such as 8M or 128K into bytes
+// Convert PHP size values such as 8M or 128K into bytes.
 function convertToBytes($value)
 {
     $value = trim($value);
@@ -23,7 +23,7 @@ function convertToBytes($value)
     return (int) $number;
 }
 
-// Detect requests exceeding PHP's post_max_size
+// Detect requests exceeding PHP's post_max_size.
 $contentLength = (int) ($_SERVER["CONTENT_LENGTH"] ?? 0);
 $postMaxSize = convertToBytes(ini_get("post_max_size"));
 
@@ -38,17 +38,17 @@ if (
     exit;
 }
 
-// Check that the user is logged in with a regular user account
+// Check that the user is logged in with a regular user account.
 require_once "auth.php";
 requireLogin("user");
 require_once "db.php";
 
-// Retrieve any upload error from the previous request
+// Retrieve any upload error from the previous request.
 $message = "";
 $error = $_SESSION["upload_error"] ?? "";
 unset($_SESSION["upload_error"]);
 
-// Retrieve the logged-in user's current information
+// Retrieve the logged-in user's current information.
 $originalEmail = $_SESSION["email"];
 $stmt = $conn->prepare("
     SELECT first_name, last_name, email, dob, gender, hometown,
@@ -61,13 +61,13 @@ $stmt->execute();
 $user = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-// Redirect if the user's profile record cannot be found
+// Redirect if the user's profile record cannot be found.
 if (!$user) {
     header("Location: logout.php");
     exit;
 }
 
-// Load the user's existing information
+// Load the user's existing information.
 $firstName = $user["first_name"];
 $lastName = $user["last_name"];
 $userEmail = $user["email"];
@@ -79,9 +79,9 @@ $profileImage = !empty($user["profile_image"])
     : "image/defaultprofile.png";
 $supportingDocument = $user["supporting_document"] ?? "";
 
-// Process the submitted profile form
+// Process the submitted profile form.
 if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
-    // Retrieve and clean the submitted values
+    // Retrieve and clean the submitted values.
     $firstName = trim($_POST["first_name"] ?? "");
     $lastName = trim($_POST["last_name"] ?? "");
     $userEmail = trim($_POST["email"] ?? "");
@@ -89,12 +89,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
     $gender = trim($_POST["gender"] ?? "");
     $hometown = trim($_POST["hometown"] ?? "");
 
-    // Keep existing files unless new files are uploaded
+    // Keep existing files unless new files are uploaded.
     $newProfileImage = $user["profile_image"];
     $newSupportingDocument = $user["supporting_document"];
     $uploadedFiles = [];
 
-    // Validate the profile information
+    // Validate the profile information.
     if (
         $firstName === "" ||
         $lastName === "" ||
@@ -123,7 +123,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
     ) {
         $error = "Please enter a valid date of birth.";
     } else {
-        // Check whether another user already uses this email
+        // Check whether another user already uses this email.
         $checkStmt = $conn->prepare("
             SELECT email
             FROM user_table
@@ -137,7 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
         if ($emailExists) {
             $error = "This email address is already registered.";
         } else {
-            // Handle profile photo upload
+            // Handle profile photo upload.
             if (
                 isset($_FILES["profile_image"]) &&
                 $_FILES["profile_image"]["error"] !== UPLOAD_ERR_NO_FILE
@@ -149,7 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                 } elseif ($photo["size"] > 5 * 1024 * 1024) {
                     $error = "Profile photo must not exceed 5 MB.";
                 } else {
-                    // Validate the actual image MIME type
+                    // Validate the actual image MIME type.
                     $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
                     $mimeType = finfo_file($fileInfo, $photo["tmp_name"]);
                     finfo_close($fileInfo);
@@ -168,7 +168,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             mkdir($uploadDirectory, 0755, true);
                         }
 
-                        // Generate a unique filename
+                        // Generate a unique filename.
                         $fileName = bin2hex(random_bytes(16))
                             . "." . $allowedTypes[$mimeType];
                         $destination = $uploadDirectory . $fileName;
@@ -183,7 +183,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                 }
             }
 
-            // Handle supporting document upload
+            // Handle supporting document upload.
             if (
                 $error === "" &&
                 isset($_FILES["supporting_document"]) &&
@@ -196,7 +196,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                 } elseif ($document["size"] > 7 * 1024 * 1024) {
                     $error = "Supporting document must not exceed 7 MB.";
                 } else {
-                    // Validate that the uploaded file is actually a PDF
+                    // Validate that the uploaded file is actually a PDF.
                     $fileInfo = finfo_open(FILEINFO_MIME_TYPE);
                     $mimeType = finfo_file($fileInfo, $document["tmp_name"]);
                     finfo_close($fileInfo);
@@ -210,7 +210,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             mkdir($uploadDirectory, 0755, true);
                         }
 
-                        // Generate a unique PDF filename
+                        // Generate a unique PDF filename.
                         $fileName = bin2hex(random_bytes(16)) . ".pdf";
                         $destination = $uploadDirectory . $fileName;
 
@@ -224,7 +224,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                 }
             }
 
-            // Update the database only if all validation and uploads succeeded
+            // Update the database only if all validation and uploads succeeded.
             if ($error === "") {
                 $dobValue = ($dob !== "") ? $dob : null;
 
@@ -260,10 +260,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                     $updateStmt->execute();
                     $updateStmt->close();
 
-                    // ON UPDATE CASCADE synchronises account_table automatically
+                    // ON UPDATE CASCADE synchronises account_table automatically.
                     $conn->commit();
 
-                    // Update the session and displayed information
+                    // Update the session and displayed information.
                     $_SESSION["email"] = $userEmail;
                     $originalEmail = $userEmail;
 
@@ -283,7 +283,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
         }
     }
 
-    // Remove newly uploaded files if validation or database updates fail
+    // Remove newly uploaded files if validation or database updates fail.
     if ($error !== "") {
         foreach ($uploadedFiles as $file) {
             if (file_exists($file)) {
@@ -329,7 +329,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                         <?php echo htmlspecialchars($message); ?>
                     </div>
                 <?php endif; ?>
-
                 <?php if ($error !== ""): ?>
                     <div class="profile-message error">
                         <?php echo htmlspecialchars($error); ?>
@@ -368,7 +367,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="last_name">Last Name</label>
                         <input
@@ -380,7 +378,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="email">Email</label>
                         <input
@@ -392,7 +389,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="dob">Date of Birth</label>
                         <input
@@ -402,7 +398,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             value="<?php echo htmlspecialchars($dob); ?>"
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="gender">Gender</label>
                         <select id="gender" name="gender" required>
@@ -410,7 +405,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             <option value="Female" <?php echo ($gender === "Female") ? "selected" : ""; ?>>Female</option>
                         </select>
                     </div>
-
                     <div class="form-group">
                         <label for="hometown">Hometown</label>
                         <input
@@ -445,7 +439,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $error === "") {
                             accept=".pdf,application/pdf"
                         >
                         <small>PDF only. Maximum file size: 7 MB.</small>
-
                         <?php if (!empty($supportingDocument) && file_exists($supportingDocument)): ?>
                             <p>
                                 Current document:

@@ -1,8 +1,6 @@
 <?php
 
-// =========================
-// AUTHENTICATION
-// =========================
+// Authentication.
 
 // Only logged-in regular users can access this page.
 require_once "auth.php";
@@ -12,9 +10,7 @@ requireLogin("user");
 require_once "db.php";
 
 
-// =========================
-// FETCH ACTIVITIES
-// =========================
+// Fetch activities.
 
 // Retrieve all available activities from the database.
 $sql = "SELECT * FROM activity_table ORDER BY date ASC, time ASC";
@@ -28,21 +24,15 @@ if (!$result) {
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="style/style.css?v=1">
-
     <title>Activities | Kuching Bites</title>
 </head>
-
 <body class="activities-page">
 
-    <!-- =========================
-         NAVIGATION BAR
-         ========================= -->
+    <!-- Navigation Bar -->
 
     <header class="navbar">
 
@@ -53,15 +43,11 @@ if (!$result) {
         <nav>
 
             <a href="index.php">Home</a>
-
             <a href="main_menu.php">Explore</a>
-
             <a href="profile.php">Profile</a>
-
             <span class="nav-user">
                 Logged in
             </span>
-
             <a href="logout.php">Logout</a>
 
         </nav>
@@ -71,20 +57,16 @@ if (!$result) {
 
     <main>
 
-        <!-- =========================
-             ACTIVITY INTRODUCTION
-             ========================= -->
+        <!-- Activity Introduction -->
 
         <section class="activities-intro">
 
             <p class="activities-label">
                 KUCHING BITES EXPERIENCES
             </p>
-
             <h2>
                 Taste Kuching, Beyond the Plate
             </h2>
-
             <p>
                 Join local food experiences, workshops and activities
                 designed to help you discover the flavours and culture
@@ -94,31 +76,21 @@ if (!$result) {
         </section>
 
 
-        <!-- =========================
-             ACTIVITIES
-             ========================= -->
+        <!-- Activities -->
 
         <section class="activities-section">
 
             <div class="section-heading">
-
                 <p>
                     UPCOMING
                 </p>
-
                 <h2>
                     Explore Our Activities
                 </h2>
-
             </div>
-
-
             <div class="activities-grid">
-
                 <?php if ($result->num_rows > 0): ?>
-
                     <?php while ($activity = $result->fetch_assoc()): ?>
-
                         <?php
                         // Escape database values before displaying them.
                         $activityName = htmlspecialchars($activity["activity_name"]);
@@ -148,68 +120,44 @@ if (!$result) {
                         <article class="activity-card">
 
                             <div class="activity-card-top">
-
                                 <span class="activity-type">
                                     <?php echo $activityType; ?>
                                 </span>
-
                                 <h3>
                                     <?php echo $activityName; ?>
                                 </h3>
-
                                 <p>
                                     <?php echo $description; ?>
                                 </p>
-
                             </div>
 
 
                             <!-- Activity Information -->
                             <div class="activity-details">
-
                                 <div class="activity-detail">
-
                                     <span>DATE</span>
-
                                     <strong>
                                         <?php echo $activityDate; ?>
                                     </strong>
-
                                 </div>
-
-
                                 <div class="activity-detail">
-
                                     <span>TIME</span>
-
                                     <strong>
                                         <?php echo $activityTime; ?>
                                     </strong>
-
                                 </div>
-
-
                                 <div class="activity-detail">
-
                                     <span>VENUE</span>
-
                                     <strong>
                                         <?php echo $venue; ?>
                                     </strong>
-
                                 </div>
-
-
                                 <div class="activity-detail">
-
                                     <span>PRICE</span>
-
                                     <strong>
                                         RM <?php echo $activityPrice; ?>
                                     </strong>
-
                                 </div>
-
                             </div>
 
 
@@ -224,16 +172,12 @@ if (!$result) {
                         </article>
 
                     <?php endwhile; ?>
-
                 <?php else: ?>
-
                     <p>
                         No activities are currently available.
                         Please check again later.
                     </p>
-
                 <?php endif; ?>
-
             </div>
 
         </section>
@@ -241,9 +185,7 @@ if (!$result) {
     </main>
 
 
-    <!-- =========================
-         FOOTER
-         ========================= -->
+    <!-- Footer -->
 
     <footer>
 

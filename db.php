@@ -1,8 +1,6 @@
 <?php
 
-// =========================
-// DATABASE CONNECTION
-// =========================
+// Connect to MySQL.
 
 $host = "localhost";
 $username = "root";
@@ -19,9 +17,7 @@ if ($conn->connect_error) {
 $conn->set_charset("utf8mb4");
 
 
-// =========================
-// CREATE DATABASE
-// =========================
+// Create the database.
 
 $sql = "CREATE DATABASE IF NOT EXISTS kuching_bites";
 
@@ -33,9 +29,7 @@ if (!$conn->query($sql)) {
 $conn->select_db("kuching_bites");
 
 
-// =========================
-// USER TABLE
-// =========================
+// Create the user table.
 
 $sql = "CREATE TABLE IF NOT EXISTS user_table (
     email VARCHAR(50) NOT NULL PRIMARY KEY,
@@ -53,9 +47,7 @@ if (!$conn->query($sql)) {
 }
 
 
-// =========================
-// ACCOUNT TABLE
-// =========================
+// Create the account table.
 
 $sql = "CREATE TABLE IF NOT EXISTS account_table (
     email VARCHAR(50) NOT NULL PRIMARY KEY,
@@ -71,9 +63,7 @@ if (!$conn->query($sql)) {
 }
 
 
-// =========================
-// SMART FEATURE TABLE
-// =========================
+// Create the smart feature table.
 
 $sql = "CREATE TABLE IF NOT EXISTS smart_feature_table (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -89,11 +79,7 @@ if (!$conn->query($sql)) {
 }
 
 
-// =========================
-// ACTIVITY TABLE
-// Stores available food activities.
-// Used by activities.php.
-// =========================
+// Store available activities displayed on activities.php.
 
 $sql = "CREATE TABLE IF NOT EXISTS activity_table (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -111,12 +97,7 @@ if (!$conn->query($sql)) {
 }
 
 
-// =========================
-// USERS ACTIVITIES TABLE
-// Stores user activity registrations.
-// Used by activity_reg.php and
-// process_activity.php.
-// =========================
+// Store registrations created by process_activity.php.
 
 $sql = "CREATE TABLE IF NOT EXISTS users_activities (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -135,9 +116,7 @@ if (!$conn->query($sql)) {
 }
 
 
-// =========================
-// COMMUNITY TABLE
-// =========================
+// Create the community table.
 
 $sql = "CREATE TABLE IF NOT EXISTS community_table (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -150,6 +129,52 @@ $sql = "CREATE TABLE IF NOT EXISTS community_table (
 
 if (!$conn->query($sql)) {
     die("Community table creation failed: " . $conn->error);
+}
+
+
+// Create the order request table.
+
+$sql = "CREATE TABLE IF NOT EXISTS order_request_table (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    product_slug VARCHAR(50) NOT NULL,
+    product_name VARCHAR(100) NOT NULL,
+    quantity INT UNSIGNED NOT NULL,
+    customer_name VARCHAR(100) NOT NULL,
+    email VARCHAR(50) NOT NULL,
+    account_email VARCHAR(50) NULL,
+    contact_number VARCHAR(25) NOT NULL,
+    notes VARCHAR(500) NULL,
+    status VARCHAR(15) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_order_request_account_email (account_email),
+    CONSTRAINT fk_order_request_account_email
+        FOREIGN KEY (account_email) REFERENCES user_table(email)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+) ENGINE=InnoDB";
+
+if (!$conn->query($sql)) {
+    die("Order request table creation failed: " . $conn->error);
+}
+
+// Add the account link to order tables created before order history existed.
+$columnResult = $conn->query("SHOW COLUMNS FROM order_request_table LIKE 'account_email'");
+if (!$columnResult) {
+    die("Unable to check the order request table structure: " . $conn->error);
+}
+
+if ($columnResult->num_rows === 0) {
+    $sql = "ALTER TABLE order_request_table
+        ADD COLUMN account_email VARCHAR(50) NULL AFTER email,
+        ADD INDEX idx_order_request_account_email (account_email),
+        ADD CONSTRAINT fk_order_request_account_email
+            FOREIGN KEY (account_email) REFERENCES user_table(email)
+            ON UPDATE CASCADE
+            ON DELETE SET NULL";
+
+    if (!$conn->query($sql)) {
+        die("Order request table update failed: " . $conn->error);
+    }
 }
 
 ?>

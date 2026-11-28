@@ -241,11 +241,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -253,11 +250,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         rel="stylesheet"
         href="style/style.css?v=3"
     >
-
     <title>Add Smart Feature | Kuching Bites</title>
-
 </head>
-
 <body>
 
     <!-- Navigation bar -->
@@ -270,15 +264,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <nav>
 
             <a href="index.php">Home</a>
-
             <a href="main_menu.php">Explore</a>
-
             <a href="profile.php">Profile</a>
-
             <span class="nav-user">
                 Logged in
             </span>
-
             <a href="logout.php">Logout</a>
 
         </nav>
@@ -291,15 +281,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <section class="smart-feature-page">
 
             <div class="smart-feature-card">
-
                 <p class="smart-feature-brand">
                     KUCHING BITES
                 </p>
-
                 <h2>
                     Submit a Smart Feature
                 </h2>
-
                 <p class="smart-feature-intro">
                     Have an idea that could improve Kuching Bites?
                     Share your contribution with the community.
@@ -309,20 +296,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <!-- Display success message -->
                 <?php if ($message !== ""): ?>
-
                     <div class="success-message">
                         <?php echo htmlspecialchars($message); ?>
                     </div>
-
                 <?php endif; ?>
 
                 <!-- Display error message -->
                 <?php if ($error !== ""): ?>
-
                     <div class="error-message">
                         <?php echo htmlspecialchars($error); ?>
                     </div>
-
                 <?php endif; ?>
 
                 <form
@@ -334,11 +317,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                     <!-- Item name -->
                     <div class="form-group">
-
                         <label for="item_name">
                             Item Name
                         </label>
-
                         <input
                             type="text"
                             id="item_name"
@@ -348,26 +329,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             value="<?php echo htmlspecialchars($itemName); ?>"
                             required
                         >
-
                     </div>
 
                     <!-- Item category -->
                     <div class="form-group">
-
                         <label for="item_category">
                             Item Category
                         </label>
-
                         <select
                             id="item_category"
                             name="item_category"
                             required
                         >
-
                             <option value="">
                                 Select a category
                             </option>
-
                             <?php
                             $categories = [
                                 "Food",
@@ -383,45 +359,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                     value="<?php echo htmlspecialchars($category); ?>"
                                     <?php echo ($itemCategory === $category) ? "selected" : ""; ?>
                                 >
-
                                     <?php echo htmlspecialchars($category); ?>
-
                                 </option>
-
                             <?php endforeach; ?>
-
                         </select>
-
                     </div>
 
                     <!-- Optional item image -->
                     <div class="form-group">
-
                         <label for="item_image">
                             Item Image (Optional)
                         </label>
-
                         <input
                             type="file"
                             id="item_image"
                             name="item_image"
                             accept=".jpg,.jpeg,.png"
                         >
-
                         <small class="smart-feature-help">
                             Accepted formats: JPG, JPEG and PNG.
                             Maximum file size: 5 MB.
                         </small>
-
                     </div>
 
                     <!-- Required PDF description -->
                     <div class="form-group">
-
                         <label for="description_file">
                             Supporting Description (PDF)
                         </label>
-
                         <input
                             type="file"
                             id="description_file"
@@ -429,31 +394,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             accept=".pdf"
                             required
                         >
-
                         <small class="smart-feature-help">
                             Upload a PDF file describing your contribution.
                             Maximum file size: 7 MB.
                         </small>
-
                     </div>
 
                     <!-- Form buttons -->
                     <div class="smart-feature-actions">
-
                         <button
                             type="submit"
                             class="btn btn-primary"
                         >
                             Submit Contribution
                         </button>
-
                         <a
                             href="main_menu.php"
                             class="btn btn-secondary"
                         >
                             Cancel
                         </a>
-
                     </div>
 
                 </form>
@@ -474,5 +434,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </footer>
 
 </body>
-
 </html>

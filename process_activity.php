@@ -1,8 +1,6 @@
 <?php
 
-/* =========================
-   GET FORM DATA
-   ========================= */
+// Get form data.
 
 // Retrieve and clean the submitted form values.
 $first_name = trim($_POST["first_name"] ?? "");
@@ -12,9 +10,7 @@ $email = trim($_POST["email"] ?? "");
 $activity_id = $_POST["activity_id"] ?? "";
 
 
-/* =========================
-   VALIDATION
-   ========================= */
+// Validation.
 
 // Check required fields.
 if ($first_name === "") {
@@ -58,9 +54,7 @@ if (
 }
 
 
-/* =========================
-   NAME VALIDATION
-   ========================= */
+// Name validation.
 
 // Names may only contain letters and spaces.
 if (
@@ -78,9 +72,7 @@ if (
 }
 
 
-/* =========================
-   CONTACT NUMBER VALIDATION
-   ========================= */
+// Contact number validation.
 
 // Allow numbers, spaces, plus signs and hyphens.
 if (
@@ -96,22 +88,16 @@ if (strlen($contact_number) > 15) {
 }
 
 
-/* =========================
-   STOP IF ERRORS EXIST
-   ========================= */
+// Stop if errors exist.
 
 if (!empty($errors)) {
     return;
 }
 
 
-/* =========================
-   VERIFY ACTIVITY
-   ========================= */
+// Verify activity.
 
-// Retrieve the selected activity from the database.
-// This prevents users from submitting an activity
-// that does not exist.
+// Confirm the selected activity exists before processing registration.
 
 $sql = "SELECT id, date, time
         FROM activity_table
@@ -139,12 +125,9 @@ if (!$activity) {
 }
 
 
-/* =========================
-   CHECK DUPLICATE REGISTRATION
-   ========================= */
+// Check duplicate registration.
 
-// Prevent the same user from registering
-// for the same activity more than once.
+// Prevent duplicate registrations for the same user and activity.
 
 $sql = "SELECT id
         FROM users_activities
@@ -173,12 +156,9 @@ if ($existing_registration) {
 }
 
 
-/* =========================
-   SAVE REGISTRATION
-   ========================= */
+// Save registration.
 
-// Use the activity date and time retrieved
-// directly from the database.
+// Use the activity date and time stored in the database.
 $activity_date = $activity["date"];
 $activity_time = $activity["time"];
 

@@ -356,7 +356,6 @@ $stats = $statsResult->fetch_assoc();
     <title>Manage Community - Kuching Bites</title>
     <link rel="stylesheet" href="style/style.css?v=16">
 </head>
-
 <body>
 
 <header class="navbar admin-navbar">
@@ -377,7 +376,6 @@ $stats = $statsResult->fetch_assoc();
             <h1>Manage Community</h1>
             <p>View and manage community contributions.</p>
         </div>
-
         <?php if (!$editContribution): ?>
             <button
                 type="button"
@@ -395,7 +393,6 @@ $stats = $statsResult->fetch_assoc();
             <?= clean($success) ?>
         </div>
     <?php endif; ?>
-
     <?php if ($error !== ""): ?>
         <div class="community-message error">
             <?= clean($error) ?>
@@ -419,11 +416,9 @@ $stats = $statsResult->fetch_assoc();
         <form method="POST" action="manage_community.php" enctype="multipart/form-data">
             <input type="hidden" name="csrf_token" value="<?= clean($csrfToken) ?>">
             <input type="hidden" name="action" value="<?= $editContribution ? 'edit' : 'add' ?>">
-
             <?php if ($editContribution): ?>
                 <input type="hidden" name="id" value="<?= (int)$editContribution["id"] ?>">
             <?php endif; ?>
-
             <div class="community-form-grid">
                 <div class="community-form-group">
                     <label for="first_name">First Name</label>
@@ -436,7 +431,6 @@ $stats = $statsResult->fetch_assoc();
                         value="<?= clean($editContribution["first_name"] ?? "") ?>"
                     >
                 </div>
-
                 <div class="community-form-group">
                     <label for="last_name">Last Name</label>
                     <input
@@ -448,7 +442,6 @@ $stats = $statsResult->fetch_assoc();
                         value="<?= clean($editContribution["last_name"] ?? "") ?>"
                     >
                 </div>
-
                 <div class="community-form-group">
                     <label for="related_activity">Related Activity</label>
                     <input
@@ -460,7 +453,6 @@ $stats = $statsResult->fetch_assoc();
                         value="<?= clean($editContribution["related_activity"] ?? "") ?>"
                     >
                 </div>
-
                 <div class="community-form-group">
                     <label for="contribution_image">Contribution Image (JPG / PNG)</label>
                     <input
@@ -472,7 +464,6 @@ $stats = $statsResult->fetch_assoc();
                     <small>Maximum file size: 5MB.</small>
                 </div>
             </div>
-
             <?php if ($editContribution && !empty($editContribution["contribution_image"])): ?>
                 <div class="community-current-image">
                     <label>Current Image</label>
@@ -482,12 +473,10 @@ $stats = $statsResult->fetch_assoc();
                     >
                 </div>
             <?php endif; ?>
-
             <div class="community-form-actions">
                 <button type="button" class="community-cancel-btn" onclick="cancelContributionForm()">
                     Cancel
                 </button>
-
                 <button type="submit" class="community-submit-btn">
                     <?= $editContribution ? "Update Contribution" : "Add Contribution" ?>
                 </button>
@@ -500,17 +489,14 @@ $stats = $statsResult->fetch_assoc();
             <h3>Total Contributions</h3>
             <p><?= (int)$stats["total"] ?></p>
         </div>
-
         <div class="community-stat-card">
             <h3>Pending</h3>
             <p><?= (int)$stats["pending"] ?></p>
         </div>
-
         <div class="community-stat-card">
             <h3>Approved</h3>
             <p><?= (int)$stats["approved"] ?></p>
         </div>
-
         <div class="community-stat-card">
             <h3>Rejected</h3>
             <p><?= (int)$stats["rejected"] ?></p>
@@ -532,13 +518,11 @@ $stats = $statsResult->fetch_assoc();
                     value="<?= clean($search) ?>"
                 >
                 <button type="submit">Search</button>
-
                 <?php if ($search !== ""): ?>
                     <a href="manage_community.php">Clear</a>
                 <?php endif; ?>
             </form>
         </div>
-
         <div class="community-table-wrapper">
             <table class="community-table">
                 <thead>
@@ -557,13 +541,10 @@ $stats = $statsResult->fetch_assoc();
                         <?php while ($row = $contributions->fetch_assoc()): ?>
                             <tr>
                                 <td><?= (int)$row["id"] ?></td>
-
                                 <td>
                                     <?= clean($row["first_name"] . " " . $row["last_name"]) ?>
                                 </td>
-
                                 <td><?= clean($row["related_activity"]) ?></td>
-
                                 <td>
                                     <?php if (!empty($row["contribution_image"])): ?>
                                         <button
@@ -578,13 +559,11 @@ $stats = $statsResult->fetch_assoc();
                                         <span class="community-no-image">No image</span>
                                     <?php endif; ?>
                                 </td>
-
                                 <td>
                                     <span class="community-status status-<?= clean($row["status"]) ?>">
                                         <?= ucfirst(clean($row["status"])) ?>
                                     </span>
                                 </td>
-
                                 <td>
                                     <div class="community-action-buttons">
                                         <a
@@ -598,7 +577,6 @@ $stats = $statsResult->fetch_assoc();
                                             <input type="hidden" name="csrf_token" value="<?= clean($csrfToken) ?>">
                                             <input type="hidden" name="action" value="approve">
                                             <input type="hidden" name="id" value="<?= (int)$row["id"] ?>">
-
                                             <button
                                                 type="submit"
                                                 class="community-approve-btn"
@@ -612,7 +590,6 @@ $stats = $statsResult->fetch_assoc();
                                             <input type="hidden" name="csrf_token" value="<?= clean($csrfToken) ?>">
                                             <input type="hidden" name="action" value="reject">
                                             <input type="hidden" name="id" value="<?= (int)$row["id"] ?>">
-
                                             <button
                                                 type="submit"
                                                 class="community-reject-btn"
@@ -629,7 +606,6 @@ $stats = $statsResult->fetch_assoc();
                                             <input type="hidden" name="csrf_token" value="<?= clean($csrfToken) ?>">
                                             <input type="hidden" name="action" value="delete">
                                             <input type="hidden" name="id" value="<?= (int)$row["id"] ?>">
-
                                             <button type="submit" class="community-delete-btn">
                                                 Delete
                                             </button>
@@ -666,7 +642,6 @@ $stats = $statsResult->fetch_assoc();
         <img id="popupImage" src="" alt="Contribution preview">
     </div>
 </div>
-
 <script>
 function toggleContributionForm() {
     const form = document.getElementById("contributionForm");
@@ -709,6 +684,5 @@ document.addEventListener("keydown", function(event) {
     }
 });
 </script>
-
 </body>
 </html>

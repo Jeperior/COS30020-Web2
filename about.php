@@ -33,39 +33,34 @@ $php_version = phpversion();
                 <p class="section-label">KUCHING BITES</p>
                 <h2>Assignment Progress Report</h2>
                 <p class="registration-intro">A brief reflection on the development of the Kuching Bites website.</p>
-
                 <div class="about-content">
                     <h3>What tasks have you not attempted or not completed?</h3>
                     <ul>
-                        <li>Part 5 has not been attempted yet and is planned for later.</li>
+                        <li>I did not attempt external image-recognition or AI integration. The Smart Feature uses a database-based search of approved entries and displays their images and downloadable PDF descriptions.</li>
                     </ul>
-
                     <h3>Which parts did you have the most trouble with?</h3>
                     <ul>
-                        <li>Connecting the PHP pages to the database and keeping related records consistent, especially activity registrations and their selected activities.</li>
-                        <li>Making the admin management pages responsive while keeping tables with many columns readable.</li>
+                        <li>Connecting the PHP pages to the database and keeping related records consistent, especially linking activity registrations to the selected activities.</li>
+                        <li>Handling profile and contribution uploads safely while keeping the file paths and database records in sync.</li>
                     </ul>
-
                     <h3>What would you do better next time?</h3>
                     <ul>
-                        <li>Plan and test the database relationships and page flows earlier.</li>
-                        <li>Test each page at different screen sizes and check form validation and admin permissions as each feature is built.</li>
+                        <li>Plan the database relationships and page flows before building the pages, then test each workflow incrementally.</li>
+                        <li>Test each workflow as both a regular user and an administrator, including form validation, uploads, and different screen sizes.</li>
                     </ul>
-
                     <h3>What extension features or extra challenges did you attempt?</h3>
                     <ul>
-                        <li>Admin pages for managing user accounts, community contributions and activity registrations.</li>
-                        <li>Approval and rejection workflows, search, summary statistics, and community image previews.</li>
+                        <li>A Smart Feature that searches approved food entries and presents matching information and available downloads.</li>
+                        <li>Admin tools for managing user accounts, community contributions, Smart Feature entries, activity registrations, and catalogue order enquiries.</li>
+                        <li>Users can submit community photos for administrator review; approved contributions then appear in the public showcase.</li>
+                        <li>Catalogue requests are stored as order enquiries. Administrators can manage their status, and logged-in users can review their own enquiry history.</li>
                     </ul>
-
                     <h3>Video presentation</h3>
                     <ul>
-                        <li><a href="https://youtu.be/rEROvldGTMI" target="_blank" rel="noopener noreferrer">Watch the Kuching Bites video presentation</a></li>
+                        <li><a href="https://youtu.be/mW_GROQqXso" target="_blank" rel="noopener noreferrer">Watch the Kuching Bites video presentation</a></li>
                     </ul>
-
                     <h3>PHP version</h3>
                     <ul><li><?= htmlspecialchars($php_version, ENT_QUOTES, "UTF-8") ?></li></ul>
-
                     <div class="registration-actions">
                         <a href="index.php" class="btn btn-primary">Back to Home</a>
                     </div>

@@ -11,7 +11,7 @@ $confirm_password = $_POST["confirm_password"]    ?? "";
 
 $errors = [];
 
-// --- Required-fields check ---
+// Required-fields check.
 if (
     $first_name === "" ||
     $last_name === "" ||
@@ -25,7 +25,7 @@ if (
     $errors[] = "All fields are required.";
 }
 
-// --- Name format validation (letters and spaces only) ---
+// Name format validation (letters and spaces only).
 if (
     $first_name !== "" &&
     !preg_match("/^[A-Za-z ]+$/", $first_name)
@@ -40,7 +40,7 @@ if (
     $errors[] = "Last name may only contain letters and spaces.";
 }
 
-// --- Email format validation ---
+// Email format validation.
 if (
     $email !== "" &&
     !filter_var($email, FILTER_VALIDATE_EMAIL)
@@ -48,7 +48,7 @@ if (
     $errors[] = "Please enter a valid email address.";
 }
 
-// --- Field length constraints ---
+// Field length constraints.
 if (strlen($first_name) > 50 || strlen($last_name) > 50) {
     $errors[] = "Names cannot exceed 50 characters.";
 }
@@ -61,12 +61,12 @@ if (strlen($hometown) > 50) {
     $errors[] = "Hometown cannot exceed 50 characters.";
 }
 
-// --- Gender whitelist validation ---
+// Gender whitelist validation.
 if (!in_array($gender, ["Male", "Female"], true)) {
     $errors[] = "Please select a valid gender.";
 }
 
-// --- Password strength rules ---
+// Password strength rules.
 if ($password !== "") {
 
     if (strlen($password) < 8) {
@@ -82,7 +82,7 @@ if ($password !== "") {
     }
 }
 
-// --- Password confirmation check ---
+// Password confirmation check.
 if (
     $password !== "" &&
     $confirm_password !== "" &&
@@ -91,10 +91,10 @@ if (
     $errors[] = "Confirm password must match password.";
 }
 
-// --- Date of birth validation ---
+// Date of birth validation.
 $dobObject = DateTime::createFromFormat("Y-m-d", $dob);
 
-// Ensure the date string is a real calendar date
+// Ensure the date string is a real calendar date.
 if (
     $dob !== "" &&
     (!$dobObject || $dobObject->format("Y-m-d") !== $dob)
@@ -102,17 +102,17 @@ if (
     $errors[] = "Please enter a valid date of birth.";
 }
 
-// Ensure the date of birth is not in the future
+// Ensure the date of birth is not in the future.
 if ($dob !== "" && $dobObject && $dobObject > new DateTime("today")) {
     $errors[] = "Date of birth cannot be in the future.";
 }
 
-// --- Database operations (only if validation passed) ---
+// Database operations (only if validation passed).
 if (empty($errors)) {
 
     try {
 
-        // Check whether the email is already registered
+        // Check whether the email is already registered.
         $stmt = $conn->prepare(
             "SELECT email FROM user_table WHERE email = ?"
         );
@@ -128,16 +128,16 @@ if (empty($errors)) {
 
         } else {
 
-            // Hash the password before storing it
+            // Hash the password before storing it.
             $hashedPassword = password_hash(
                 $password,
                 PASSWORD_DEFAULT
             );
 
-            // Begin transaction — both inserts must succeed together
+            // Begin transaction — both inserts must succeed together.
             $conn->begin_transaction();
 
-            // Insert user profile details into user_table
+            // Insert user profile details into user_table.
             $stmt = $conn->prepare(
                 "INSERT INTO user_table
                 (email, first_name, last_name, dob, gender, hometown)
@@ -156,10 +156,10 @@ if (empty($errors)) {
 
             $stmt->execute();
 
-            // All new self-registered accounts are assigned the "user" role
+            // All new self-registered accounts are assigned the "user" role.
             $accountType = "user";
 
-            // Insert login credentials into account_table
+            // Insert login credentials into account_table.
             $stmt = $conn->prepare(
                 "INSERT INTO account_table
                 (email, password, type)
@@ -175,17 +175,17 @@ if (empty($errors)) {
 
             $stmt->execute();
 
-            // Commit both inserts
+            // Commit both inserts.
             $conn->commit();
 
-            // Redirect to login with a success flag
+            // Redirect to login with a success flag.
             header("Location: login.php?registered=1");
             exit;
         }
 
     } catch (Throwable $e) {
 
-        // Roll back if any database operation failed
+        // Roll back if any database operation failed.
         $conn->rollback();
 
         $errors[] = "Registration failed. Please try again.";

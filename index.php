@@ -1,18 +1,11 @@
 <?php
-// ============================================================
-// index.php
-// Landing / home page for Kuching Bites.
-// - Starts the session so the navbar can reflect login state.
-// - Defines the food slideshow image list used by both PHP
-//   (future server-side use) and the inline JavaScript.
-// - Includes the database connection for any future queries.
-// ============================================================
+// Landing page for Kuching Bites.
 
-// Start session to check authentication status for the navbar
+// Start session to check authentication status for the navbar.
 session_start();
 ?>
 <?php
-// Food images used by the hero slideshow (also mirrored in JS below)
+// Food images used by the hero slideshow (also mirrored in JS below).
 $foodImages = [
     "image/food1.jpg",
     "image/food2.jpg",
@@ -21,7 +14,7 @@ $foodImages = [
 ];
 ?>
 <?php
-// Include database connection
+// Include database connection.
 require_once "db.php";
 ?>
 
@@ -31,15 +24,11 @@ require_once "db.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style/style.css">
-
     <title>Kuching Bites</title>
 </head>
-
    <body>
 
-    <!-- =========================
-         NAVIGATION BAR
-         ========================= -->
+    <!-- Navigation Bar -->
 
     <header class="navbar">
 
@@ -52,25 +41,19 @@ require_once "db.php";
             <a href="main_menu.php">Explore</a>
             <a href="profile.php">Profile</a>
             <?php if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true): ?>
-
                 <span class="nav-user">
                     Logged in
                 </span>
-
                 <a href="logout.php">
                     Logout
                 </a>
-
             <?php else: ?>
-
                 <a href="login.php">
                     Login
                 </a>
-
                 <a href="registration.php">
                     Register
                 </a>
-
             <?php endif; ?>
         </nav>
 
@@ -81,29 +64,23 @@ require_once "db.php";
         <section class="hero">
             <div class="hero-content">
                 <p class="hero-label">KUCHING LOCAL FOOD</p>
-
                 <h2>Discover the Flavours of Kuching</h2>
-
                 <p>
                     Explore local dishes, food products and unique
                     food experiences from Kuching and Sarawak.
                 </p>
-
                 <div class="hero-buttons">
                     <a href="main_menu.php" class="btn btn-primary">
                         Explore Marketplace
                     </a>
-
                     <a href="login.php" class="btn btn-secondary">
                         Login
                     </a>
-
                     <a href="registration.php" class="btn btn-secondary">
                         Register
                     </a>
                 </div>
             </div>
-
             <div class="hero-image">
                 <img id="food-slideshow" src="image/food1.jpg" alt="Local Kuching food">
             </div>
@@ -111,7 +88,6 @@ require_once "db.php";
 
         <section class="about-preview">
             <h2>What's Kuching Bites?</h2>
-
             <p>
                 Kuching Bites brings local food, products and food
                 experiences together in one place, making it easier
@@ -126,7 +102,7 @@ require_once "db.php";
     </footer>
 
     <script>
-        // Hero slideshow — cycles through food images every 3 seconds
+        // Hero slideshow — cycles through food images every 3 seconds.
         const foodImages = [
             "image/food1.jpg",
             "image/food2.jpg",
@@ -134,17 +110,17 @@ require_once "db.php";
             "image/food4.jpg"
         ];
 
-        // Tracks the index of the currently displayed image
+        // Tracks the index of the currently displayed image.
         let currentFood = 0;
 
         const foodPhoto = document.getElementById("food-slideshow");
 
-        // Advance to the next image on each interval tick
+        // Advance to the next image on each interval tick.
         setInterval(function () {
 
             currentFood++;
 
-            // Wrap back to the first image after the last one
+            // Wrap back to the first image after the last one.
             if (currentFood >= foodImages.length) {
                 currentFood = 0;
             }

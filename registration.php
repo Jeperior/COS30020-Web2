@@ -1,26 +1,16 @@
 <?php
-// ============================================================
-// registration.php
-// Displays the user registration form for Kuching Bites and
-// delegates POST processing to process_registration.php.
-// - Initialises sticky form field variables so the form
-//   re-populates with the user's previous input on error.
-// - Delegates all validation and database logic to
-//   process_registration.php when the form is submitted.
-// - Displays a list of validation errors returned by the
-//   processor, or a success message on completion.
-// ============================================================
+// Display the registration form and submission feedback.
 
 session_start();
 
-// Include database connection (required by process_registration.php)
+// Include database connection (required by process_registration.php).
 require_once "db.php";
 
-// Initialise error/success containers
+// Initialise error/success containers.
 $errors = [];
 $success = "";
 
-// Initialise sticky form fields with safe defaults
+// Initialise sticky form fields with safe defaults.
 $first_name      = "";
 $last_name       = "";
 $dob             = "";
@@ -30,7 +20,7 @@ $hometown        = "";
 $password        = "";
 $confirm_password = "";
 
-// On form submission, delegate to the registration processor
+// On form submission, delegate to the registration processor.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     require "process_registration.php";
 }
@@ -38,16 +28,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="style/style.css?v=1">
-
     <title>Register | Kuching Bites</title>
 </head>
-
 <body>
 
     <header class="navbar">
@@ -60,20 +46,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <a href="index.php">Home</a>
             <a href="main_menu.php">Explore</a>
             <a href="profile.php">Profile</a>
-
             <?php if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true): ?>
-
                 <span class="nav-user">
                     Logged in
                 </span>
-
                 <a href="logout.php">Logout</a>
-
             <?php else: ?>
-
                 <a href="login.php">Login</a>
                 <a href="registration.php">Register</a>
-
             <?php endif; ?>
 
         </nav>
@@ -85,31 +65,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <section class="registration-page">
 
             <div class="registration-card">
-
                 <p class="section-label">
                     KUCHING BITES
                 </p>
-
                 <h2>Create Your Account</h2>
-
                 <p class="registration-intro">
                     Register to explore Kuching's food community.
                 </p>
-
                 <?php if (!empty($success)): ?>
-
                     <div class="profile-message">
                         <?php echo htmlspecialchars($success); ?>
                     </div>
-
                 <?php endif; ?>
-
                 <?php if (!empty($errors)): ?>
-
                     <div class="profile-message error">
-
                         <strong>Please correct the following problems:</strong>
-
                         <ul>
                             <?php foreach ($errors as $error): ?>
                                 <li>
@@ -117,9 +87,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 </li>
                             <?php endforeach; ?>
                         </ul>
-
                     </div>
-
                 <?php endif; ?>
 
                 <form
@@ -127,10 +95,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     method="POST"
                     class="registration-form"
                 >
-
                     <div class="form-group">
                         <label for="first_name">First Name</label>
-
                         <input
                             type="text"
                             id="first_name"
@@ -140,10 +106,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="last_name">Last Name</label>
-
                         <input
                             type="text"
                             id="last_name"
@@ -153,10 +117,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="dob">Date of Birth</label>
-
                         <input
                             type="date"
                             id="dob"
@@ -165,26 +127,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="gender">Gender</label>
-
                         <select id="gender" name="gender" required>
-
                             <option value="Female" <?php echo ($gender === "Female") ? "selected" : ""; ?>>
                                 Female
                             </option>
-
                             <option value="Male" <?php echo ($gender === "Male") ? "selected" : ""; ?>>
                                 Male
                             </option>
-
                         </select>
                     </div>
-
                     <div class="form-group">
                         <label for="email">Email</label>
-
                         <input
                             type="email"
                             id="email"
@@ -194,10 +149,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="hometown">Hometown</label>
-
                         <input
                             type="text"
                             id="hometown"
@@ -207,10 +160,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="password">Password</label>
-
                         <input
                             type="password"
                             id="password"
@@ -218,10 +169,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             required
                         >
                     </div>
-
                     <div class="form-group">
                         <label for="confirm_password">Confirm Password</label>
-
                         <input
                             type="password"
                             id="confirm_password"
@@ -229,9 +178,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             required
                         >
                     </div>
-
                     <div class="registration-actions">
-
                         <button
                             type="button"
                             class="btn btn-secondary"
@@ -239,14 +186,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         >
                             Reset
                         </button>
-
                         <button
                             type="submit"
                             class="btn btn-primary"
                         >
                             Register
                         </button>
-
                     </div>
 
                 </form>
@@ -279,6 +224,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
     </script>
-
 </body>
 </html>
