@@ -1,18 +1,5 @@
 <?php
-// ============================================================
-// process_registration.php
-// Included by registration.php on POST to validate and persist
-// a new user account.
-// - Sanitises and validates all registration fields.
-// - Checks for duplicate email addresses.
-// - Hashes the password before storage.
-// - Inserts into user_table and account_table inside a
-//   transaction so both succeed or neither does.
-// - Populates $errors[] on failure (read back by registration.php).
-// - Redirects to login.php with ?registered=1 on success.
-// ============================================================
 
-// --- Sanitise POST inputs ---
 $first_name      = trim($_POST["first_name"]      ?? "");
 $last_name       = trim($_POST["last_name"]       ?? "");
 $dob             = trim($_POST["dob"]             ?? "");

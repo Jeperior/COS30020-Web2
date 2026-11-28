@@ -10,7 +10,7 @@ requireLogin("user");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/style.css?v=8">
 
     <title>Kuching Bites - Explore</title>
 </head>
@@ -89,7 +89,9 @@ requireLogin("user");
             <!-- Catalogue -->
             <a href="catalog.php" class="menu-card">
 
-                <div class="card-icon">🍜</div>
+                <div class="card-icon">
+                    <img src="image/icon_catalogue.svg" alt="Local Catalogue">
+                </div>
 
                 <div>
                     <p class="card-number">01</p>
@@ -108,7 +110,9 @@ requireLogin("user");
             <!-- Activities -->
             <a href="activities.php" class="menu-card">
 
-                <div class="card-icon">📅</div>
+                <div class="card-icon">
+                    <img src="image/icon_activities.svg" alt="Food Activities">
+                </div>
 
                 <div>
                     <p class="card-number">02</p>
@@ -127,7 +131,9 @@ requireLogin("user");
             <!-- Community -->
             <a href="community.php" class="menu-card">
 
-                <div class="card-icon">👥</div>
+                <div class="card-icon">
+                    <img src="image/icon_community.svg" alt="Community Showcase">
+                </div>
 
                 <div>
                     <p class="card-number">03</p>
@@ -146,7 +152,9 @@ requireLogin("user");
             <!-- View Profile -->
             <a href="update_profile.php" class="menu-card">
 
-                <div class="card-icon">👤</div>
+                <div class="card-icon">
+                    <img src="image/icon_profile.svg" alt="View Profile">
+                </div>
 
                 <div>
                     <p class="card-number">04</p>
@@ -155,6 +163,27 @@ requireLogin("user");
                     <p>
                         View and update your personal information
                         and profile details.
+                    </p>
+                </div>
+
+                <span class="card-arrow">→</span>
+
+            </a>
+
+            <!-- Food Finder (Smart Feature) — spans full bottom row -->
+            <a href="smart_feature.php" class="menu-card smart-card menu-card-wide">
+
+                <div class="card-icon">
+                    <img src="image/icon_search_orange.svg" alt="Food Finder">
+                </div>
+
+                <div>
+                    <p class="card-number">05</p>
+                    <h3>Food Finder</h3>
+
+                    <p>
+                        Search community-submitted food items by name
+                        or category and download their descriptions.
                     </p>
                 </div>
 

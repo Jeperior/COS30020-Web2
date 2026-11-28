@@ -10,7 +10,7 @@ requireLogin("admin");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style/style.css?v=4">
+    <link rel="stylesheet" href="style/style.css?v=8">
 
     <title>Kuching Bites - Admin Dashboard</title>
 </head>
@@ -61,7 +61,9 @@ requireLogin("admin");
             <div class="menu-card admin-menu-card">
 
                 <div>
-                    <div class="card-icon">👥</div>
+                    <div class="card-icon">
+                        <img src="image/icon_community.svg" alt="Manage User Accounts">
+                    </div>
 
                     <p class="card-number">01</p>
 
@@ -74,11 +76,7 @@ requireLogin("admin");
                 </div>
 
                 <div class="admin-links">
-
-                    <a href="manage_accounts.php">
-                        Manage Accounts →
-                    </a>
-
+                    <a href="manage_accounts.php">Manage Accounts &rarr;</a>
                 </div>
 
             </div>
@@ -87,11 +85,13 @@ requireLogin("admin");
             <div class="menu-card admin-menu-card">
 
                 <div>
-                    <div class="card-icon">📋</div>
+                    <div class="card-icon">
+                        <img src="image/icon_activities.svg" alt="Manage Activities">
+                    </div>
 
                     <p class="card-number">02</p>
 
-                    <h3>Manage Contributions & Activities</h3>
+                    <h3>Manage Contributions &amp; Activities</h3>
 
                     <p>
                         Review community contributions and activity
@@ -101,15 +101,33 @@ requireLogin("admin");
                 </div>
 
                 <div class="admin-links">
+                    <a href="manage_community.php">Manage Community &rarr;</a>
+                    <a href="manage_activities.php">Manage Activities &rarr;</a>
+                </div>
 
-                    <a href="manage_community.php">
-                        Manage Community →
-                    </a>
+            </div>
 
-                    <a href="manage_activities.php">
-                        Manage Activities →
-                    </a>
+            <!-- Manage Smart Feature — full-width bottom card -->
+            <div class="menu-card admin-menu-card menu-card-wide">
 
+                <div>
+                    <div class="card-icon">
+                        <img src="image/icon_search.svg" alt="Manage Smart Feature">
+                    </div>
+
+                    <p class="card-number">03</p>
+
+                    <h3>Manage Smart Feature</h3>
+
+                    <p>
+                        Review community-submitted food items waiting for approval.
+                        Approve entries to make them visible in the Food Finder,
+                        or reject and delete invalid submissions.
+                    </p>
+                </div>
+
+                <div class="admin-links">
+                    <a href="manage_smart_feature.php">Manage Food Finder &rarr;</a>
                 </div>
 
             </div>

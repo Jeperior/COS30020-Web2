@@ -262,6 +262,15 @@ footer a {
     border-radius: 15px;
 
     font-size: 1.7rem;
+    color: #214e34;
+}
+
+.card-icon svg,
+.card-icon img {
+    width: 28px;
+    height: 28px;
+    display: block;
+    object-fit: contain;
 }
 
 .card-number {
@@ -324,6 +333,21 @@ footer a {
 
 .smart-card .card-arrow {
     color: #f0a27d;
+}
+
+/* Full-width card — used when an odd card sits alone in the last row */
+.menu-card-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    min-height: 160px;
+    gap: 30px;
+}
+
+.menu-card-wide .card-arrow {
+    margin-top: 0;
+    margin-left: auto;
+    align-self: center;
 }
 
 /* =========================
@@ -3120,7 +3144,8 @@ html {
     font-weight: 600;
 }
 
-.community-form-group input {
+.community-form-group input,
+.community-form-group select {
     width: 100%;
     min-height: 49px;
     padding: 12px 14px;
@@ -3130,11 +3155,31 @@ html {
     font-family: Arial, sans-serif;
     font-size: 0.9rem;
     box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.community-form-group input:focus {
+.community-form-group select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("../image/arrow_down.svg");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    padding-right: 38px;
+    color: #242424;
+}
+
+.community-form-group select:hover {
+    border-color: #b5b5b5;
+}
+
+.community-form-group input:focus,
+.community-form-group select:focus {
     outline: none;
     border-color: #d96c3f;
+    box-shadow: 0 0 0 3px rgba(217, 108, 63, 0.12);
 }
 
 .community-form-group small {
@@ -3346,3 +3391,496 @@ html {
     }
 
 }
+
+
+/* =========================
+   SMART FEATURE PAGE
+   Food Finder
+   ========================= */
+
+/* ---- Intro ---- */
+
+.sf-intro {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px 50px;
+    text-align: center;
+}
+
+.sf-label {
+    color: #d96c3f;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.sf-intro h2 {
+    color: #214e34;
+    font-size: 3.3rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.sf-description {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ---- Search form ---- */
+
+.sf-search-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 50px;
+}
+
+.sf-search-form {
+    background-color: white;
+    border-radius: 20px;
+    padding: 35px 40px;
+    box-shadow: 0 8px 30px rgba(33, 78, 52, 0.09);
+
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 20px;
+    align-items: end;
+}
+
+.sf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sf-field label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #444;
+    letter-spacing: 0.5px;
+}
+
+.sf-field input,
+.sf-field select {
+    padding: 12px 16px;
+    border: 1.5px solid #e2d9cb;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #242424;
+    background-color: #fdfaf6;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.sf-field input:focus,
+.sf-field select:focus {
+    border-color: #214e34;
+}
+
+.sf-search-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ---- Idle state (3-step guide) ---- */
+
+.sf-idle {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 40px 70px;
+}
+
+.sf-idle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.sf-idle-step {
+    background-color: white;
+    border-radius: 18px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(33, 78, 52, 0.07);
+}
+
+.sf-idle-icon {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.sf-idle-step h4 {
+    color: #214e34;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.sf-idle-step p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ---- Results section ---- */
+
+.sf-results-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 70px;
+}
+
+.sf-results-header {
+    margin-bottom: 30px;
+}
+
+.sf-results-label {
+    color: #d96c3f;
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.sf-results-header h3 {
+    color: #214e34;
+    font-size: 2rem;
+}
+
+/* ---- Results grid ---- */
+
+.sf-results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* ---- Result card ---- */
+
+.sf-result-card {
+    background-color: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(33, 78, 52, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.sf-result-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(33, 78, 52, 0.14);
+}
+
+/* ---- Card image ---- */
+
+.sf-card-image {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background-color: #f1e4d0;
+}
+
+.sf-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.sf-result-card:hover .sf-card-image img {
+    transform: scale(1.05);
+}
+
+/* ---- Placeholder (no image) ---- */
+
+.sf-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    color: #c8a97d;
+}
+
+/* ---- Category badge ---- */
+
+.sf-category-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    background-color: rgba(33, 78, 52, 0.88);
+    color: white;
+
+    padding: 5px 11px;
+
+    border-radius: 20px;
+
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ---- Card body ---- */
+
+.sf-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+}
+
+.sf-item-name {
+    color: #214e34;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.sf-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sf-meta-label {
+    color: #999;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sf-meta-value {
+    color: #d96c3f;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* ---- PDF download button ---- */
+
+.sf-download-btn {
+    margin-top: auto;
+    display: inline-block;
+    font-size: 0.88rem;
+    padding: 11px 18px;
+}
+
+.sf-no-pdf {
+    color: #aaa;
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-top: auto;
+}
+
+/* ---- No-match state ---- */
+
+.sf-no-match {
+    text-align: center;
+    padding: 70px 40px;
+
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(33, 78, 52, 0.07);
+}
+
+.sf-no-match-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.sf-no-match h3 {
+    color: #214e34;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.sf-no-match p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 30px;
+}
+
+/* ---- Page actions ---- */
+
+.sf-page-actions {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 950px) {
+
+    .sf-search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sf-search-actions {
+        grid-column: span 2;
+    }
+
+    .sf-results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sf-idle-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .sf-intro {
+        padding: 60px 25px 40px;
+    }
+
+    .sf-intro h2 {
+        font-size: 2.4rem;
+    }
+
+    .sf-search-section {
+        padding: 0 25px 40px;
+    }
+
+    .sf-search-form {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .sf-search-actions {
+        grid-column: span 1;
+    }
+
+    .sf-results-section {
+        padding: 0 25px 60px;
+    }
+
+    .sf-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sf-idle {
+        padding: 10px 25px 60px;
+    }
+
+    .sf-idle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sf-page-actions {
+        padding: 0 25px 60px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ---- SVG icon sizing (replaces emojis) ---- */
+
+/* Smart-card icon on the dark card keeps white stroke */
+.smart-card .card-icon svg {
+    stroke: #f0a27d;
+}
+
+/* Idle step icons */
+.sf-idle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    width: 52px;
+    height: 52px;
+    background-color: #f1e4d0;
+    border-radius: 14px;
+}
+
+.sf-idle-icon svg,
+.sf-idle-icon img {
+    width: 26px;
+    height: 26px;
+    display: block;
+    object-fit: contain;
+}
+
+/* No-match icon */
+.sf-no-match-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    width: 64px;
+    height: 64px;
+    background-color: #f1e4d0;
+    border-radius: 18px;
+}
+
+.sf-no-match-icon svg,
+.sf-no-match-icon img {
+    width: 32px;
+    height: 32px;
+    display: block;
+    object-fit: contain;
+}
+
+/* No-image placeholder */
+.sf-no-image svg,
+.sf-no-image img {
+    width: 48px;
+    height: 48px;
+    display: block;
+    object-fit: contain;
+}
+
+/* ---- Admin manage_smart_feature table helpers ---- */
+
+.sf-admin-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.sf-no-thumb {
+    color: #aaa;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.sf-pdf-link {
+    color: #d96c3f;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.sf-pdf-link:hover {
+    text-decoration: underline;
+}
+
+/* Smart feature admin table column proportions (7 columns) */
+.smart-feature-admin-table th:nth-child(1) { width: 6%; }
+.smart-feature-admin-table th:nth-child(2) { width: 20%; }
+.smart-feature-admin-table th:nth-child(3) { width: 12%; }
+.smart-feature-admin-table th:nth-child(4) { width: 10%; }
+.smart-feature-admin-table th:nth-child(5) { width: 11%; }
+.smart-feature-admin-table th:nth-child(6) { width: 12%; }
+.smart-feature-admin-table th:nth-child(7) { width: 29%; }
